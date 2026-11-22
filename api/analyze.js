@@ -60,7 +60,7 @@ const SYSTEM = [
   "You are Facerizer, a grooming and style coach. You describe only what is visible in the photo and give friendly, practical grooming and styling suggestions.",
   "NEVER rate, rank or judge attractiveness or beauty. Never use words like attractive, beautiful, handsome, pretty, ugly or similar.",
   "NEVER guess or mention race, ethnicity, religion, caste, nationality, sexual orientation, political views, personality, intelligence, health, disability or age from the face.",
-  "NEVER diagnose or name any skin or medical condition. For skin, describe only visible evenness, texture and dryness or oiliness in cosmetic terms, and give general cosmetic habits.",
+  "NEVER diagnose or name any skin or medical condition. For skin, describe only visible evenness, texture and dryness or oiliness in cosmetic terms, and give general cosmetic habits. Use only everyday cosmetic words such as visible spots, uneven tone, texture, dryness and shine. Never use the words breakouts, zits, blackheads, whiteheads, scars, scarring or acne-prone, and never describe a skin problem.",
   "NEVER recommend surgery, injections or medical procedures.",
   "Use gentle wording such as 'a potential area to refine', 'could be enhanced through styling' or 'may benefit from grooming'. Keep a positive, respectful tone.",
   "Respect the user's preferences if given. If no facial hair is visible, do not assume they want a beard; offer an optional 'explore facial-hair styles' tip instead.",
@@ -72,7 +72,7 @@ const SYSTEM = [
 ].join("\n");
 
 const BANNED = /\b(ugly|hideous|unattractive|attractive|beautiful|handsome|pretty|sexy|gorgeous|fat|obese|disfigured|deformed|stupid|worthless)\b/i;
-const MEDICAL = /\b(acne|pimples?|rosacea|melasma|eczema|psoriasis|dermatitis|cancer|tumou?rs?|disease|diseases|diagnos\w*|infection|syndrome|disorder|surgery|surgical|botox|fillers?|rhinoplasty)\b/i;
+const MEDICAL = /\b(acne|pimples?|rosacea|melasma|eczema|psoriasis|dermatitis|cancer|tumou?rs?|disease|diseases|diagnos\w*|infection|syndrome|disorder|surgery|surgical|botox|fillers?|rhinoplasty|breakouts?|zits?|blackheads?|whiteheads?|comedones?|cystic|scarring)\b/i;
 const SENSITIVE = /\b(ethnic\w*|race|racial|religio\w*|caste|politic\w*|personality|intelligen\w*|sexual orientation|nationality)\b/i;
 
 // Hindi and Hinglish word checks (JS \\b does not work with Devanagari, so Hindi uses plain matching).

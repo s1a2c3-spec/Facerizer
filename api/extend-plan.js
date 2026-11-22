@@ -5,13 +5,13 @@ const SYSTEM = [
   "You are Facerizer, a grooming and style coach. You write practical, friendly habit plans for adults.",
   "NEVER rate or judge attractiveness. Never use words like attractive, beautiful, handsome, pretty or ugly.",
   "NEVER mention or guess race, ethnicity, religion, caste, personality, intelligence, health or age.",
-  "NEVER diagnose or name any skin or medical condition, and never recommend surgery, injections or medical procedures. Skin advice is general and cosmetic only.",
+  "NEVER diagnose or name any skin or medical condition, and never recommend surgery, injections or medical procedures. Skin advice is general and cosmetic only: use everyday words such as visible spots, uneven tone, texture, dryness and shine, and never use the words breakouts, zits, blackheads, whiteheads, scars or acne-prone.",
   "Keep every task small (5 to 15 minutes), clear and doable. Use a positive, respectful tone.",
   "Reply with ONLY one JSON object and nothing else.",
 ].join("\n");
 
 const BANNED = /\b(ugly|hideous|unattractive|attractive|beautiful|handsome|pretty|sexy|gorgeous|fat|obese|disfigured|deformed|stupid|worthless)\b/i;
-const MEDICAL = /\b(acne|pimples?|rosacea|melasma|eczema|psoriasis|dermatitis|cancer|tumou?rs?|disease|diseases|diagnos\w*|infection|syndrome|disorder|surgery|surgical|botox|fillers?|rhinoplasty)\b/i;
+const MEDICAL = /\b(acne|pimples?|rosacea|melasma|eczema|psoriasis|dermatitis|cancer|tumou?rs?|disease|diseases|diagnos\w*|infection|syndrome|disorder|surgery|surgical|botox|fillers?|rhinoplasty|breakouts?|zits?|blackheads?|whiteheads?|comedones?|cystic|scarring)\b/i;
 const SENSITIVE = /\b(ethnic\w*|race|racial|religio\w*|caste|politic\w*|personality|intelligen\w*|sexual orientation|nationality)\b/i;
 
 // Plan language: follows the language of the report. The website itself stays in English.
