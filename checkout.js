@@ -12,44 +12,45 @@
     return "\u20B9" + n.toLocaleString("en-IN");
   }
 
-  var PRICE = { pro: { month: 399, year: 2999 }, premium: { month: 699, year: 5299 } };
-  var NAME = { pro: "Pro", premium: "Premium" };
+  var PRICE = { starter: { week: 149 }, pro: { month: 399 } };
+  var NAME = { starter: "Starter", pro: "Pro" };
+  var PER = { starter: "week", pro: "month" };
+  var LONG = { week: "7 days", month: "1 month" };
+  var DAYS = { week: 7, month: 30 };
   var FEATS = {
-    pro: ["Up to 25 analyses a month", "Full report with all 5 hairstyles and barber instructions", "Feature-by-feature report and skincare routine", "30-day plan with checklist and daily streak", "Report history, PDF report and barber card", "Face exercises with a starter plan and progress graph"],
-    premium: ["Everything in Pro", "Up to 50 analyses a month", "60 and 90-day plans", "Before and after comparison", "Advanced progress tracking and report", "Face exercises with a starter plan and progress graph"]
+    starter: ["7 analyses in 7 days (up to 3 a day)", "Full report with all 5 hairstyles and barber instructions", "Feature-by-feature report and skincare routine", "30-day plan with checklist and daily streak", "Report history, PDF report and barber card", "Before and after comparison", "Advanced progress tracking and report", "Face exercises with a starter plan and progress graph"],
+    pro: ["Up to 25 analyses a month (up to 5 a day)", "Full report with all 5 hairstyles and barber instructions", "Feature-by-feature report and skincare routine", "30-day plan with checklist and daily streak", "Report history, PDF report and barber card", "Before and after comparison", "Advanced progress tracking and report", "Face exercises with a starter plan and progress graph"]
   };
 
   var plan = new URLSearchParams(window.location.search).get("plan");
-  var period = "month", token = null, profile = null, busy = false;
+  var period = PER[plan] || "month", token = null, profile = null, busy = false;
 
   var ready = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_URL.indexOf("YOUR_") === -1 && window.supabase;
   if (!ready) return state("Setup is not finished: add your Supabase details in config.js.", true);
   var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 
-  if (plan !== "pro" && plan !== "premium") {
+  if (plan !== "starter" && plan !== "pro") {
     $("state").hidden = true; $("chooser").hidden = false; return;
   }
 
-  function days() { return period === "year" ? 365 : 30; }
+  function days() { return DAYS[period] || 30; }
 
   function paint() {
     var p = PRICE[plan][period];
     $("co-title").textContent = NAME[plan] + " plan";
     $("co-price").textContent = money(p);
-    var per = el("span", "", period === "year" ? " for 1 year" : " for 1 month");
+    var per = el("span", "", " for " + LONG[period]);
     $("co-price").appendChild(per);
-    $("co-save").textContent = period === "year" ? "You save " + money(Math.round((PRICE[plan].month * 12 - PRICE[plan].year) * 100) / 100) + " compared with 12 months" : "";
-    $("p-month").className = period === "month" ? "on" : ""; $("p-year").className = period === "year" ? "on" : "";
     var ul = $("co-list"); ul.textContent = "";
     FEATS[plan].forEach(function (f) { ul.appendChild(el("li", "", f)); });
     $("pay").textContent = "Pay " + money(p) + " securely";
     var fine = $("co-fine"); fine.textContent = "";
-    fine.appendChild(document.createTextNode("This is a prepaid pass: you pay once and get " + NAME[plan] + " for " + (period === "year" ? "1 year" : "30 days") + " from the day you pay. It does not renew by itself. " + (CUR === "USD" ? "The price is in US dollars (USD). Your bank or card issuer may add its own currency conversion charges. Payments are handled by Razorpay, and we never see your card details. " : "Price includes applicable taxes. Payments are handled by Razorpay, and we never see your card or UPI details. ") + "By paying you agree to our "));
+    fine.appendChild(document.createTextNode("This is a prepaid pass: you pay once and get " + NAME[plan] + " for " + (period === "week" ? "7 days" : "30 days") + " from the day you pay. It does not renew by itself. " + (CUR === "USD" ? "The price is in US dollars (USD). Your bank or card issuer may add its own currency conversion charges. Payments are handled by Razorpay, and we never see your card details. " : "Price includes applicable taxes. Payments are handled by Razorpay, and we never see your card or UPI details. ") + "By paying you agree to our "));
     var a1 = el("a", "", "Terms"); a1.href = "/terms"; a1.target = "_blank"; a1.rel = "noopener";
     var a2 = el("a", "", "Refund Policy"); a2.href = "/refund"; a2.target = "_blank"; a2.rel = "noopener";
     fine.appendChild(a1); fine.appendChild(document.createTextNode(" and ")); fine.appendChild(a2); fine.appendChild(document.createTextNode("."));
     var other = $("co-other"); other.textContent = "";
-    var o = plan === "pro" ? "premium" : "pro";
+    var o = plan === "pro" ? "starter" : "pro";
     var link = el("a", "", "See " + NAME[o] + " instead"); link.href = "/checkout?plan=" + o; other.appendChild(link);
   }
 
@@ -58,13 +59,10 @@
     if (!profile || profile.plan === "free" || !profile.plan_expires_at || new Date(profile.plan_expires_at).getTime() < Date.now()) { box.hidden = true; return; }
     var until = fmt(profile.plan_expires_at), t;
     if (profile.plan === plan) t = "You have " + NAME[plan] + " until " + until + ". Paying now adds " + days() + " days on top.";
-    else if (profile.plan === "pro" && plan === "premium") t = "You have Pro until " + until + ". Premium starts as soon as you pay, and the remaining Pro days are not carried over.";
-    else t = "You have Premium until " + until + ", which already includes everything in Pro.";
+    else if (profile.plan === "starter" && plan === "pro") t = "You have Starter until " + until + ". Pro starts as soon as you pay, and the remaining Starter days are not carried over.";
+    else t = "You have Pro until " + until + ", which already includes everything in Starter.";
     box.textContent = t; box.hidden = false;
   }
-
-  $("p-month").addEventListener("click", function () { period = "month"; paint(); });
-  $("p-year").addEventListener("click", function () { period = "year"; paint(); });
 
   function loadRazorpay() {
     return new Promise(function (resolve, reject) {
@@ -106,7 +104,7 @@
       .then(function (d) {
         var rzp = new window.Razorpay({
           key: d.key_id, amount: d.amount, currency: d.currency, order_id: d.order_id,
-          name: "Facerizer", description: NAME[plan] + " plan, " + (period === "year" ? "1 year" : "1 month"),
+          name: "Facerizer", description: NAME[plan] + " plan, " + LONG[period],
           prefill: { email: d.email || "" }, theme: { color: "#1F7A6F" },
           handler: verify,
           modal: { ondismiss: function () { if (busy) { busy = false; $("pay").disabled = false; msg("The payment window was closed. You have not been charged unless the payment went through."); } } }
@@ -138,7 +136,7 @@
       }
       if (st.status === "ready" && !st.razorpay) { state("Payments are not switched on yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Vercel and Redeploy.", true); return; }
       // Prices and currency come from the server (it knows the visitor's country).
-      if (st.currency === "USD" && st.prices && st.prices.pro && st.prices.premium) { CUR = "USD"; PRICE = st.prices; }
+      if (st.currency === "USD" && st.prices && st.prices.pro && st.prices.starter) { CUR = "USD"; PRICE = st.prices; }
       CAN_PAY = st.can_pay !== false;
       paint(); info();
       $("state").hidden = true; $("box").hidden = false;

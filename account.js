@@ -362,7 +362,7 @@
         var li = el("li", "row2");
         var ico = el("span", "ico"); ico.innerHTML = ICONS.harmony;
         var tx = el("div", "tx");
-        tx.appendChild(el("strong", "", (p.plan === "premium" ? "Premium" : "Pro") + " - " + (p.period === "year" ? "1 year" : "1 month")));
+        tx.appendChild(el("strong", "", ({ starter: "Starter", premium: "Premium" }[p.plan] || "Pro") + " - " + ({ week: "7 days", year: "1 year" }[p.period] || "1 month")));
         tx.appendChild(el("span", "d", fmtDate(p.paid_at || p.created_at) + "  -  " + (p.currency === "USD" ? "$" + (p.amount / 100).toFixed(2) : "Rs. " + Math.round(p.amount / 100).toLocaleString("en-IN"))));
         li.appendChild(ico); li.appendChild(tx); list.appendChild(li);
       });
@@ -389,13 +389,14 @@
 
   function updateChip(plan, until) {
     var chip = $("plan-chip"); if (!chip) return;
-    var names = { free: "Free", pro: "Pro", premium: "Premium" }, caps = { free: 1, pro: 25, premium: 50 };
+    var names = { free: "Free", starter: "Starter", pro: "Pro" }, caps = { free: 1, starter: 7, pro: 25 };
     if (!names[plan]) plan = "free";
     var q = sb.from("analyses").select("id", { count: "exact", head: true }).eq("status", "done");
-    if (plan !== "free") { var d = new Date(); q = q.gte("created_at", new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()); }
+    if (plan === "starter") q = q.gte("created_at", new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString());
+    else if (plan !== "free") { var d = new Date(); q = q.gte("created_at", new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()); }
     q.then(function (res) {
       var used = res.count || 0;
-      chip.textContent = names[plan] + " plan \u00b7 " + used + " of " + caps[plan] + " analyses used" + (plan === "free" ? "" : " this month") + (until && plan !== "free" ? " \u00b7 until " + fmtDate(until) : "");
+      chip.textContent = names[plan] + " plan \u00b7 " + used + " of " + caps[plan] + " analyses used" + (plan === "free" ? "" : plan === "starter" ? " in the last 7 days" : " this month") + (until && plan !== "free" ? " \u00b7 until " + fmtDate(until) : "");
     });
   }
 
