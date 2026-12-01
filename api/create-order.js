@@ -1,4 +1,4 @@
-// Creates a Razorpay order for a prepaid Pro or Premium pass.
+// Creates a Razorpay order for a prepaid Starter (7 days) or Pro (30 days) pass.
 // Vercel Environment Variables needed: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
 // Optional: INTL_PAYMENTS=on opens payments from outside India (USD). Leave it unset until Razorpay approves international payments.
 const lib = require("./_lib");
@@ -35,8 +35,8 @@ module.exports = async function handler(req, res) {
     if (!profile.age_confirmed_at || !profile.consent_at) return res.status(403).json({ error: "Please confirm 18+ and consent in your dashboard first" });
 
     const active = profile.plan !== "free" && profile.plan_expires_at && new Date(profile.plan_expires_at).getTime() > Date.now();
-    if (active && profile.plan === "premium" && plan === "pro") {
-      return res.status(409).json({ error: "You already have Premium, which includes everything in Pro." });
+    if (active && profile.plan === "pro" && plan === "starter") {
+      return res.status(409).json({ error: "You already have Pro, which includes everything in Starter." });
     }
 
     // at most 10 unpaid orders per hour per person

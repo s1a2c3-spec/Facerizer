@@ -3,17 +3,19 @@ const crypto = require("crypto");
 
 // Prices in the smallest unit: paise for INR (x 100) and cents for USD (x 100).
 // The server decides the price, never the browser. India pays INR; everyone else pays USD.
+// Two paid plans: Starter (7 days) and Pro (30 days). Each plan has one period only.
 const PRICES = {
   INR: {
-    pro: { month: 39900, year: 299900 },
-    premium: { month: 69900, year: 529900 },
+    starter: { week: 14900 },
+    pro: { month: 39900 },
   },
   USD: {
-    pro: { month: 599, year: 5900 },
-    premium: { month: 899, year: 8900 },
+    starter: { week: 200 },
+    pro: { month: 500 },
   },
 };
-const PERIOD_DAYS = { month: 30, year: 365 };
+// "year" stays only so an old unpaid yearly order can still finish. New orders cannot use it (it is not in PRICES).
+const PERIOD_DAYS = { week: 7, month: 30, year: 365 };
 
 const lib = { PRICES, PERIOD_DAYS };
 
@@ -38,10 +40,13 @@ lib.currencyFor = (req) => {
   return { country, currency: !country || country === "IN" ? "INR" : "USD" };
 };
 
-// Prices for a currency in normal units (for showing on the page): 399, 2999, 5.99 ...
+// Prices for a currency in normal units (for showing on the page): 149, 399, 2, 5 ...
 lib.displayPrices = (currency) => {
   const t = PRICES[currency] || PRICES.INR, out = {};
-  Object.keys(t).forEach((plan) => { out[plan] = { month: t[plan].month / 100, year: t[plan].year / 100 }; });
+  Object.keys(t).forEach((plan) => {
+    out[plan] = {};
+    Object.keys(t[plan]).forEach((period) => { out[plan][period] = t[plan][period] / 100; });
+  });
   return out;
 };
 
