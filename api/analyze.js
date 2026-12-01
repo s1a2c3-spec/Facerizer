@@ -5,8 +5,8 @@
 
 const PLAN_LIMITS = {
   free: { lifetime: 1, daily: 1 },
+  starter: { weekly: 7, daily: 3 },
   pro: { monthly: 25, daily: 5 },
-  premium: { monthly: 50, daily: 8 },
 };
 
 // Guest mode (Vercel env GUEST_MODE=on). While it is off, everything below behaves exactly as before.
@@ -387,15 +387,16 @@ module.exports = async function handler(req, res) {
     analysisId = ((await ins.json()) || [])[0].id;
 
     const now = Date.now();
-    const periodStart = limits.lifetime ? null : new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString();
+    // Free: all time. Starter: the last 7 days. Pro: the current calendar month.
+    const periodStart = limits.lifetime ? null : limits.weekly ? new Date(now - 7 * 24 * 3600 * 1000).toISOString() : new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString();
     const q = "analyses?user_id=eq." + uid + "&status=in.(done,processing)&select=id,status,created_at&limit=500" + (periodStart ? "&created_at=gte." + encodeURIComponent(periodStart) : "");
     const used = ((await (await rest(q)).json()) || []).filter((r) => r.status === "done" || now - new Date(r.created_at).getTime() < 5 * 60 * 1000);
     const dayCount = used.filter((r) => now - new Date(r.created_at).getTime() < 24 * 3600 * 1000).length;
-    const cap = limits.lifetime || limits.monthly;
+    const cap = limits.lifetime || limits.weekly || limits.monthly;
     if (used.length > cap || dayCount > limits.daily) {
       await rest("analyses?id=eq." + analysisId, { method: "DELETE" }).catch(() => {});
       analysisId = null;
-      const msg = isGuest ? "Sign up to unlock one more free analysis." : limits.lifetime ? (GUEST_ON ? "Your 2 free analyses have been used. Upgrade to Pro for 25 analyses a month." : "Your free analysis has been used. Upgrade to Pro for 25 analyses a month.") : used.length > cap ? "You have used all analyses for this month." : "You have reached today's limit. Please try again tomorrow.";
+      const msg = isGuest ? "Sign up to unlock one more free analysis." : limits.lifetime ? (GUEST_ON ? "Your 2 free analyses have been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month)." : "Your free analysis has been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month).") : used.length > cap ? (limits.weekly ? "You have used all 7 analyses of your Starter plan. Upgrade to Pro for 25 analyses a month." : "You have used all analyses for this month.") : "You have reached today's limit. Please try again tomorrow.";
       return res.status(403).json({ error: "limit", message: msg, plan, ...(isGuest ? { guest: true } : {}) });
     }
 
