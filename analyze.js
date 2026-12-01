@@ -285,7 +285,7 @@ async function analyzeNow(btn) {
     const a = document.createElement("a");
     a.className = "btn btn-outline btn-lg"; a.style.width = "100%"; a.style.marginTop = "0.75rem";
     if (j.guest) { a.href = "/signup"; a.textContent = T("guest.signup", "Sign up free"); }
-    else { a.href = "/#pricing"; a.textContent = "See Pro and Premium"; }
+    else { a.href = "/#pricing"; a.textContent = "See Starter and Pro"; }
     $("result").appendChild(a);
     return;
   }
