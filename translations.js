@@ -18,7 +18,7 @@
 
   var S = {
     en: {
-      "common.free": "Free", "common.pro": "Pro", "common.premium": "Premium", "common.plan": "Plan", "common.report": "Report",
+      "common.free": "Free", "common.pro": "Pro", "common.plan": "Plan", "common.report": "Report",
       "common.download": "Download", "common.close": "Close", "common.cancel": "Cancel", "common.confirm": "Confirm",
       "common.back": "Back", "common.next": "Next", "common.save": "Save", "common.loading": "Loading...",
       "common.try_again": "Try again", "common.language": "Language", "common.lang_en": "English", "common.lang_hinglish": "Hinglish",
@@ -61,7 +61,7 @@
 
       "journey.next_step": "Your next step", "journey.title": "Your journey", "journey.plan30": "30-day plan", "journey.exercises": "Face exercises",
       "journey.progress": "Progress report", "journey.history": "Report history", "journey.streak": "{n}-day streak",
-      "journey.before_after": "Before and after", "journey.plan60": "60-day plan", "journey.plan90": "90-day plan", "journey.advanced": "Advanced report",
+      "journey.before_after": "Before and after", "journey.advanced": "Advanced report",
       "journey.take_with_you": "Take it with you", "journey.full_pdf": "Full report PDF", "journey.barber_pdf": "Barber card PDF", "journey.save_image": "Save image",
 
       "card.title": "AI Appearance Analysis Score", "card.hair": "Hair", "card.eyes": "Eyes", "card.skin": "Skin", "card.structure": "Facial structure", "card.facial_hair": "Facial hair",
@@ -284,7 +284,7 @@
     },
 
     hinglish: {
-      "common.free": "Free", "common.pro": "Pro", "common.premium": "Premium", "common.plan": "Plan", "common.report": "Report",
+      "common.free": "Free", "common.pro": "Pro", "common.plan": "Plan", "common.report": "Report",
       "common.download": "Download", "common.close": "Band karein", "common.cancel": "Cancel karein", "common.confirm": "Confirm karein",
       "common.back": "Peeche", "common.next": "Aage", "common.save": "Save karein", "common.loading": "Load ho raha hai...",
       "common.try_again": "Dobara try karein", "common.language": "Bhasha", "common.lang_en": "English", "common.lang_hinglish": "Hinglish",
@@ -327,7 +327,7 @@
 
       "journey.next_step": "Aapka agla kadam", "journey.title": "Aapki journey", "journey.plan30": "30-day plan", "journey.exercises": "Face exercises",
       "journey.progress": "Progress report", "journey.history": "Report history", "journey.streak": "{n} din ki streak",
-      "journey.before_after": "Before aur after", "journey.plan60": "60-day plan", "journey.plan90": "90-day plan", "journey.advanced": "Advanced report",
+      "journey.before_after": "Before aur after", "journey.advanced": "Advanced report",
       "journey.take_with_you": "Ise saath le jaayein", "journey.full_pdf": "Full report PDF", "journey.barber_pdf": "Barber card PDF", "journey.save_image": "Image save karein",
 
       "card.title": "AI Appearance Analysis Score", "card.hair": "Baal", "card.eyes": "Aankhein", "card.skin": "Skin", "card.structure": "Chehre ki banaavat", "card.facial_hair": "Facial hair",

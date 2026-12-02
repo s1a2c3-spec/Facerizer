@@ -152,7 +152,7 @@
     doc.save((opts.sample ? "facerizer-sample-" : "facerizer-") + (kind === "barber" ? "barber-card.pdf" : "report.pdf"));
   };
 
-  // ---------- Progress report (Premium) ----------
+  // ---------- Progress report ----------
   window.facerizerProgressPdf = function (m) {
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4" });

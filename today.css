@@ -72,4 +72,3 @@
 .wkwrap > summary::after { content: "+"; font-weight: 700; font-size: 1.2rem; color: var(--primary); }
 .wkwrap[open] > summary::after { content: "\2013"; }
 .wkwrap > .card-text { margin-top: 0.2rem; }
-.wkwrap .tabs { margin-top: 0.9rem; }
