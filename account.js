@@ -138,11 +138,11 @@
       tl.appendChild(li);
     });
     var pill = $("plan-pill");
-    pill.textContent = hasPlan ? "In progress" : (r ? "Pro feature" : "Not started");
+    pill.textContent = hasPlan ? "In progress" : (r ? "Starter and Pro" : "Not started");
     pill.className = "pill" + (hasPlan ? " active" : "");
     $("plan-note").textContent = hasPlan
       ? "Your plan is built from your analysis. Open your full report for every task."
-      : (r ? "Upgrade to Pro to get your personalized 30-day plan." : "Your plan is built from your own analysis, so it starts after your first one.");
+      : (r ? "Starter and Pro include a personalized 30-day plan built from your analysis." : "Your plan is built from your own analysis, so it starts after your first one.");
     var oldPl = $("plan-link"); if (oldPl) oldPl.remove();
     if (hasPlan && r.id) {
       var pl2 = el("a", "card-link", "Open your checklist");
@@ -157,7 +157,7 @@
   var hideScores = false;
   var latest = null;
   paint(demo ? SAMPLE : latest, hideScores);
-  if (demo) $("demo-banner").hidden = false;
+  if (demo) { $("demo-banner").hidden = false; setAccess("pro", "2999-01-01"); }
 
   // Open the settings panel from the avatar or footer link
   function openSettings() { $("settings").open = true; }
@@ -387,6 +387,17 @@
     });
   }
 
+  // Progress and Before and after: "Open" for an active Starter or Pro plan, "See Starter and Pro" for everyone else
+  function setAccess(plan, until) {
+    var paid = (plan === "starter" || plan === "pro") && !!until && new Date(until).getTime() > Date.now();
+    ["prog-cta", "cmp-cta"].forEach(function (id) {
+      var box = $(id); if (!box) return;
+      box.querySelector("[data-open]").hidden = !paid;
+      box.querySelector("[data-lock]").hidden = paid;
+      box.hidden = false;
+    });
+  }
+
   function updateChip(plan, until) {
     var chip = $("plan-chip"); if (!chip) return;
     var names = { free: "Free", starter: "Starter", pro: "Pro" }, caps = { free: 1, starter: 7, pro: 25 };
@@ -453,6 +464,7 @@
       form.elements["hide_scores"].checked = !!p.hide_scores;
       hideScores = !!p.hide_scores;
       updateChip(p.plan || "free", p.plan_expires_at);
+      if (!demo) setAccess(p.plan || "free", p.plan_expires_at);
       paintHeader(user, p.display_name);
       paint(demo ? SAMPLE : latest, hideScores);
       if (!p.age_confirmed_at || !p.consent_at) showGate();

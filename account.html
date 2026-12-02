@@ -71,13 +71,34 @@
 
     </div>
 
-    <section class="cx planx" aria-labelledby="plan-title">
-      <div class="plan-head">
-        <h2 id="plan-title">30-day improvement plan</h2>
-        <span class="pill" id="plan-pill">Not started</span>
+    <section class="cx planx" id="journey" aria-labelledby="jn-title">
+      <h2 id="jn-title">Your journey</h2>
+      <p class="card-text">Your 30-day plan and your progress, in one place.</p>
+
+      <div class="jn-item">
+        <div class="plan-head">
+          <h3 id="plan-title">30-day plan</h3>
+          <span class="pill" id="plan-pill">Not started</span>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="card-text" id="plan-note">Your plan is built from your own analysis, so it starts after your first one.</p>
       </div>
-      <ol class="timeline" id="timeline"></ol>
-      <p class="card-text" id="plan-note">Your plan is built from your own analysis, so it starts after your first one.</p>
+
+      <div class="jn-item">
+        <h3 id="prog-title">Progress</h3>
+        <p class="card-text">Your score over time, Day 1 and Day 30 checkpoints, a habit heatmap and a progress report.</p>
+        <div id="prog-cta" hidden>
+          <span data-open><a class="card-link" href="/progress">Open progress</a></span><span data-lock hidden><a class="card-link" href="/#pricing">See Starter and Pro</a></span> &nbsp;&middot;&nbsp; <a class="card-link" href="/progress?demo=1">See a sample</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cx" id="compare-card" aria-labelledby="cmp-title">
+      <h2 id="cmp-title">Before and after</h2>
+      <p class="card-text">Put two of your photos side by side and slide between them to see what changed.</p>
+      <div id="cmp-cta" hidden>
+        <span data-open><a class="card-link" href="/compare">Open before and after</a></span><span data-lock hidden><a class="card-link" href="/#pricing">See Starter and Pro</a></span> &nbsp;&middot;&nbsp; <a class="card-link" href="/compare?demo=1">See a sample</a>
+      </div>
     </section>
 
     <details class="cx settings" id="settings">
@@ -171,14 +192,6 @@
       <h2 id="exr-title">Face exercises</h2>
       <p class="card-text">Gentle face and neck exercises with step-by-step instructions, a 5, 10 or 15 minute routine and a weekly progress graph. Included in every plan. Your progress is saved to your account.</p>
       <a class="card-link" href="/exercises">Open face exercises</a>
-    </section>
-
-    <section class="cx" id="progress-card" aria-labelledby="prog-title">
-      <h2 id="prog-title">Advanced progress</h2>
-      <p class="card-text">Your score over time, Day 1 and Day 30 checkpoints, a habit heatmap and a progress report.</p>
-      <a class="card-link" href="/progress">Open progress</a> &nbsp;&middot;&nbsp; <a class="card-link" href="/progress?demo=1">See a sample</a>
-      <p class="card-text" style="margin-top:.9rem"><strong>Before and after.</strong> Put two of your photos side by side and slide between them.</p>
-      <a class="card-link" href="/compare">Open before and after</a> &nbsp;&middot;&nbsp; <a class="card-link" href="/compare?demo=1">See a sample</a>
     </section>
 
     <section class="cx" id="history" aria-labelledby="hist-title">
