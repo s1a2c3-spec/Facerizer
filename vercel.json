@@ -4,9 +4,6 @@
     "api/analyze.js": {
       "maxDuration": 60
     },
-    "api/extend-plan.js": {
-      "maxDuration": 60
-    },
     "api/cleanup-guests.js": {
       "maxDuration": 60
     }

@@ -42,9 +42,9 @@
     m.first = m.analyses.length ? new Date(m.analyses[0].date) : null;
     m.dayNo = m.first ? Math.floor((Date.now() - m.first.getTime()) / DAY) + 1 : 0;
 
-    // checkpoints: Day 1, 30, 60, 90 (a photo within 5 days of the date counts)
+    // checkpoints: Day 1 and Day 30 (a photo within 5 days of the date counts)
     m.checkpoints = [];
-    [1, 30, 60, 90].forEach(function (n) {
+    [1, 30].forEach(function (n) {
       if (!m.first) return;
       var target = new Date(m.first.getTime() + (n - 1) * DAY);
       var hit = null;
