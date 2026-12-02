@@ -225,7 +225,7 @@
     var session = s.data.session;
     if (!session) { window.location.href = "/login"; return; }
     Promise.all([
-      sb.from("profiles").select("plan, hide_scores").eq("id", session.user.id).maybeSingle(),
+      sb.from("profiles").select("plan, plan_expires_at, hide_scores").eq("id", session.user.id).maybeSingle(),
       sb.from("analyses").select("id, created_at, result").eq("status", "done").order("created_at", { ascending: true }).limit(300),
       sb.from("checkins").select("day").order("day", { ascending: false }).limit(500),
       sb.from("plan_progress").select("done_at").limit(2000)
@@ -233,7 +233,8 @@
       var err = out[0].error || out[1].error || out[2].error || out[3].error;
       if (err) { console.error(err); return state("Could not load your progress (" + err.message + "). Run m6-plan.sql in Supabase if you have not.", true); }
       var plan = (out[0].data && out[0].data.plan) || "free";
-      if (plan !== "premium") { $("state").hidden = true; $("locked").hidden = false; return; }
+      var pe = out[0].data && out[0].data.plan_expires_at;
+      if (!((plan === "starter" || plan === "pro") && pe && new Date(pe).getTime() > Date.now())) { $("state").hidden = true; $("locked").hidden = false; return; }
       var days = {}; (out[2].data || []).forEach(function (x) { days[x.day] = true; });
       var tasks = (out[3].data || []).map(function (x) { return x.done_at; });
       render(build(out[1].data || [], days, tasks, !!(out[0].data && out[0].data.hide_scores)), false);
