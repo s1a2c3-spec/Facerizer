@@ -32,3 +32,13 @@
 .adm-danger { background: transparent; color: #b3261e; border-color: #b3261e; margin-left: auto; }
 #preview .jr-body { margin-top: 1rem; }
 .adm [hidden], .legal-top [hidden] { display: none !important; }
+.adm-h2 { font: 600 1.05rem var(--serif); margin: 1.5rem 0 0.6rem; }
+.adm-stats { margin-bottom: 0.5rem; padding: 0.25rem 1.1rem 1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
+.adm-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.adm-num { padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 0.9rem; display: grid; }
+.adm-num strong { font: 600 1.6rem var(--serif); } .adm-num span { font-size: 0.75rem; color: var(--muted-fg); }
+.adm-bars { display: flex; align-items: flex-end; gap: 3px; height: 4.5rem; margin-top: 1rem; }
+.adm-bars i { flex: 1; background: var(--primary); border-radius: 3px 3px 0 0; opacity: 0.85; min-width: 2px; }
+.adm-countries { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.adm-countries li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding: 0.35rem 0; border-bottom: 1px solid var(--border); }
+.adm-v { color: var(--fg); }

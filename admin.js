@@ -63,19 +63,50 @@ function md(src) {
   }
 
   // ---------- list ----------
+  var NAMES = null;
+  function countryName(c) {
+    if (!c || c === "??") return "Unknown";
+    try { NAMES = NAMES || new Intl.DisplayNames(["en"], { type: "region" }); return NAMES.of(c) || c; } catch (e) { return c; }
+  }
+  // numbers box: 3 totals, a 30-day bar chart and top countries
+  function renderStats(box, st, title) {
+    var posts = st.posts || [], sum = function (k) { return posts.reduce(function (a, p) { return a + (p[k] || 0); }, 0); };
+    var daily = st.daily || [], max = Math.max(1, Math.max.apply(null, daily.map(function (d) { return d.views; }).concat([0])));
+    box.textContent = "";
+    var t = document.createElement("h2"); t.className = "adm-h2"; t.textContent = title; box.appendChild(t);
+    var g = document.createElement("div"); g.className = "adm-nums";
+    [["Last 7 days", sum("d7")], ["Last 30 days", sum("d30")], ["All time", sum("total")]].forEach(function (x) {
+      var c = document.createElement("div"); c.className = "adm-num"; c.innerHTML = "<strong></strong><span></span>"; c.querySelector("strong").textContent = x[1]; c.querySelector("span").textContent = x[0]; g.appendChild(c);
+    });
+    box.appendChild(g);
+    var bars = document.createElement("div"); bars.className = "adm-bars"; bars.setAttribute("role", "img"); bars.setAttribute("aria-label", "Views per day, last 30 days");
+    daily.forEach(function (d) { var b = document.createElement("i"); b.style.height = Math.max(2, Math.round(d.views / max * 100)) + "%"; b.title = d.day + ": " + d.views; bars.appendChild(b); });
+    box.appendChild(bars);
+    var cap = document.createElement("p"); cap.className = "adm-hint"; cap.textContent = "Views per day, last 30 days (India time). Opening your own article from this page is not counted."; box.appendChild(cap);
+    var cs = st.countries || [];
+    var ul = document.createElement("ul"); ul.className = "adm-countries";
+    if (!cs.length) { var li = document.createElement("li"); li.textContent = "No views yet."; ul.appendChild(li); }
+    cs.forEach(function (c) { var li = document.createElement("li"); li.innerHTML = "<span></span><b></b>"; li.querySelector("span").textContent = countryName(c.country); li.querySelector("b").textContent = c.views; ul.appendChild(li); });
+    var h = document.createElement("p"); h.className = "adm-hint"; h.textContent = "Top countries, last 30 days"; box.appendChild(h); box.appendChild(ul);
+    box.hidden = false;
+  }
+
   function loadList() {
     say("");
-    return api({ action: "list" }).then(function (j) {
+    return Promise.all([api({ action: "list" }), api({ action: "stats" })]).then(function (res) {
+      var j = res[0], st = res[1];
       if (j.status === 401) { window.location.href = "/login"; return; }
       if (j.status === 403) { show("v-denied"); return; }
       if (!j.posts) { show("v-list"); say(j.error || "Could not load posts.", "err"); return; }
+      var by = {}; if (st.stats) { st.stats.posts.forEach(function (p) { by[p.slug] = p; }); renderStats($("stats"), st.stats, "Views"); } else { $("stats").hidden = true; }
       var box = $("posts"); box.textContent = "";
       if (!j.posts.length) box.innerHTML = '<p class="adm-empty">No posts yet. Press "New post".</p>';
       j.posts.forEach(function (p) {
         var row = document.createElement("div"); row.className = "adm-row";
-        row.innerHTML = '<div class="adm-row-main"><strong></strong><span class="adm-sub"></span></div><span class="adm-pill"></span><button type="button" class="btn btn-outline btn-sm">Edit</button>';
+        row.innerHTML = '<div class="adm-row-main"><strong></strong><span class="adm-sub"></span><span class="adm-sub adm-v"></span></div><span class="adm-pill"></span><button type="button" class="btn btn-outline btn-sm">Edit</button>';
         row.querySelector("strong").textContent = p.title;
         row.querySelector(".adm-sub").textContent = "/blog/" + p.slug + " \u00b7 updated " + String(p.updated_at || "").slice(0, 10);
+        var v = by[p.slug]; row.querySelector(".adm-v").textContent = v ? "Views: " + v.d7 + " (7 days) \u00b7 " + v.d30 + " (30 days) \u00b7 " + v.total + " (all time)" : "";
         var pill = row.querySelector(".adm-pill"); pill.textContent = p.status === "published" ? "Published" : "Draft"; pill.className = "adm-pill " + p.status;
         row.querySelector("button").addEventListener("click", function () { openPost(p.id); });
         box.appendChild(row);
@@ -103,6 +134,8 @@ function md(src) {
     api({ action: "get", id: id }).then(function (j) {
       if (!j.post) { say(j.error || "Could not open the post.", "err"); return; }
       fill(j.post); show("v-edit"); say("");
+      $("views-box").hidden = true;
+      if (j.post.status === "published") api({ action: "stats", slug: j.post.slug }).then(function (s) { if (s.stats) renderStats($("views-box"), s.stats, "Views of this post"); });
     });
   }
   function slugTitle(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80); }

@@ -24,6 +24,8 @@
 
   <section id="v-list">
     <div class="adm-head"><h1>Journal posts</h1><button type="button" id="new" class="btn btn-primary">New post</button></div>
+    <div id="stats" class="adm-stats" hidden></div>
+    <h2 class="adm-h2">All posts</h2>
     <div id="posts" class="adm-posts"><p class="adm-empty">Loading&hellip;</p></div>
     <p class="adm-hint"><a href="/blog" target="_blank" rel="noopener">Open the Journal</a></p>
   </section>
@@ -36,6 +38,8 @@
 
   <section id="v-edit" hidden>
     <div class="adm-head"><button type="button" id="back" class="btn btn-outline btn-sm">&larr; All posts</button><h1 id="e-title">New post</h1></div>
+
+    <div id="views-box" class="adm-stats" hidden></div>
 
     <div class="adm-tabs" role="tablist">
       <button type="button" role="tab" id="tab-write" aria-selected="true">Write</button>
