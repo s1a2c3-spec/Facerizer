@@ -53,6 +53,14 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ posts: await r.json() });
     }
 
+    if (b.action === "stats") {
+      const slug = b.slug ? String(b.slug) : null;
+      if (slug && !SLUG.test(slug)) return res.status(400).json({ error: "Bad link name." });
+      const r = await lib.rest("rpc/journal_stats", { method: "POST", body: JSON.stringify({ p_slug: slug }) });
+      if (!r.ok) throw new Error("stats " + r.status);
+      return res.status(200).json({ stats: await r.json() });
+    }
+
     if (b.action === "get") {
       if (!UUID.test(String(b.id || ""))) return res.status(400).json({ error: "Bad id." });
       const r = await lib.rest("posts?id=eq." + b.id + "&select=*&limit=1");

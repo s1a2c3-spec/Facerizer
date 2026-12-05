@@ -110,7 +110,7 @@ function postPage(p, related) {
     '<p class="answer"><strong>In short:</strong> ' + esc(p.description) + "</p>\n" +
     (cover ? '<figure class="jr-fig jr-cover"><img src="' + esc(cover) + '" alt="' + esc(p.cover_alt || "") + '" decoding="async">' + (p.cover_caption ? "<figcaption>" + esc(p.cover_caption) + "</figcaption>" : "") + "</figure>\n" : "") +
     '<div class="jr-body">\n' + md(p.body_md) + "\n</div>\n</article>\n" + cta + "\n" +
-    (related.length ? '<h2 class="jr-rel">More from the Journal</h2>\n<div class="jr-grid">' + related.map(card).join("\n") + "</div>\n" : "") + FOOTER;
+    (related.length ? '<h2 class="jr-rel">More from the Journal</h2>\n<div class="jr-grid">' + related.map(card).join("\n") + "</div>\n" : "") + beacon(p.slug) + FOOTER;
 }
 
 function notFound() {
@@ -129,7 +129,25 @@ async function q(path) {
 const nowQ = () => encodeURIComponent(new Date().toISOString());
 const COLS = "slug,title,description,body_md,cover_url,cover_alt,cover_caption,author,published_at,updated_at";
 
+// Cookie-free view counter: the article page sends one tiny POST. We keep only the article, the day and the 2-letter country.
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|axios|node-fetch|monitor|uptime/i;
+async function countView(req, res) {
+  try {
+    const ua = String((req.headers && req.headers["user-agent"]) || "");
+    let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+    const slug = b && b.slug;
+    if (ua && !BOT.test(ua) && typeof slug === "string" && /^[a-z0-9-]{1,100}$/.test(slug)) {
+      const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+      const country = String((req.headers && req.headers["x-vercel-ip-country"]) || "").slice(0, 2);
+      await fetch(SB() + "/rest/v1/rpc/journal_hit", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug, p_country: country }) });
+    }
+  } catch (e) { console.error("view count error", e && e.message); }
+  res.statusCode = 204; res.setHeader("Cache-Control", "no-store"); res.end();
+}
+const beacon = (slug) => '<script>(function(){try{if(document.referrer&&new URL(document.referrer).pathname.indexOf("/admin")===0)return;var d=JSON.stringify({slug:' + JSON.stringify(slug) + '});if(navigator.sendBeacon){navigator.sendBeacon("/api/blog",new Blob([d],{type:"application/json"}))}else{fetch("/api/blog",{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})}}catch(e){}})();</script>\n';
+
 module.exports = async function handler(req, res) {
+  if (req.method === "POST") return countView(req, res);
   const send = (code, type, body, cache) => {
     res.statusCode = code; res.setHeader("Content-Type", type);
     res.setHeader("Cache-Control", cache || "no-store"); res.setHeader("X-Content-Type-Options", "nosniff");
