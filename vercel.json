@@ -9,6 +9,9 @@
     },
     "api/blog.js": {
       "maxDuration": 10
+    },
+    "api/admin-posts.js": {
+      "maxDuration": 15
     }
   },
   "crons": [

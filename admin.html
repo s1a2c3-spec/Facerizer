@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal admin | Facerizer</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/blog.css">
+<link rel="stylesheet" href="/admin.css">
+<script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+</head>
+<body>
+<header class="legal-top">
+  <a href="/" class="logo" aria-label="Facerizer home"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12303A"/><ellipse cx="32" cy="32" rx="14" ry="19" fill="none" stroke="#5FD3C0" stroke-width="3"/><line x1="32" y1="10" x2="32" y2="54" stroke="#5FD3C0" stroke-width="2" stroke-dasharray="3 4"/></svg><span>Journal admin</span></a>
+  <button type="button" id="logout" class="btn btn-outline btn-sm" style="height:2.25rem;padding:0 1rem;font-size:.8rem">Log out</button>
+</header>
+
+<main class="adm">
+  <p id="msg" class="adm-msg" role="status" aria-live="polite"></p>
+
+  <section id="v-list">
+    <div class="adm-head"><h1>Journal posts</h1><button type="button" id="new" class="btn btn-primary">New post</button></div>
+    <div id="posts" class="adm-posts"><p class="adm-empty">Loading&hellip;</p></div>
+    <p class="adm-hint"><a href="/blog" target="_blank" rel="noopener">Open the Journal</a></p>
+  </section>
+
+  <section id="v-denied" hidden>
+    <h1>Not allowed</h1>
+    <p>This account is not set up as a Journal admin. Log in with the admin account, or ask the site owner.</p>
+    <p><a class="btn btn-outline" href="/">Back to the site</a></p>
+  </section>
+
+  <section id="v-edit" hidden>
+    <div class="adm-head"><button type="button" id="back" class="btn btn-outline btn-sm">&larr; All posts</button><h1 id="e-title">New post</h1></div>
+
+    <div class="adm-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-write" aria-selected="true">Write</button>
+      <button type="button" role="tab" id="tab-preview" aria-selected="false">Preview</button>
+    </div>
+
+    <div id="pane-write">
+      <label class="adm-f">Title<input id="f-title" type="text" maxlength="120" autocomplete="off"><span id="t-count" class="adm-count"></span></label>
+      <label class="adm-f">Link name<input id="f-slug" type="text" maxlength="100" autocomplete="off" spellcheck="false"><span id="slug-note" class="adm-count"></span></label>
+      <label class="adm-f">Short summary (shows in Google and at the top of the article)<textarea id="f-description" rows="3" maxlength="200"></textarea><span id="d-count" class="adm-count"></span></label>
+      <label class="adm-f">Author<input id="f-author" type="text" maxlength="80" autocomplete="off"></label>
+
+      <fieldset class="adm-cover">
+        <legend>Cover photo (optional)</legend>
+        <input type="hidden" id="cover-url">
+        <div id="cover-box" class="adm-cover-box"></div>
+        <div class="adm-btns"><button type="button" id="pick-cover" class="btn btn-outline btn-sm">Upload cover photo</button><button type="button" id="cover-remove" class="btn btn-outline btn-sm" hidden>Remove</button></div>
+        <input type="file" id="file-cover" accept="image/jpeg,image/png,image/webp" hidden>
+        <div id="cover-fields" hidden>
+          <label class="adm-f">Describe the photo (alt text, needed to publish)<input id="f-cover_alt" type="text" maxlength="200"></label>
+          <label class="adm-f">Caption (optional). For AI-made photos write: Illustrative image<input id="f-cover_caption" type="text" maxlength="200"></label>
+        </div>
+      </fieldset>
+
+      <div class="adm-bar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-tool="h2" title="Heading">H2</button>
+        <button type="button" data-tool="h3" title="Smaller heading">H3</button>
+        <button type="button" data-tool="bold" title="Bold"><b>B</b></button>
+        <button type="button" data-tool="italic" title="Italic"><i>I</i></button>
+        <button type="button" data-tool="ul" title="Bullet list">&bull; List</button>
+        <button type="button" data-tool="ol" title="Numbered list">1. List</button>
+        <button type="button" data-tool="link" title="Link">Link</button>
+        <button type="button" data-tool="quote" title="Quote">Quote</button>
+        <button type="button" data-tool="hr" title="Divider">Line</button>
+        <button type="button" id="pick-body-img" title="Add a photo">Photo</button>
+        <input type="file" id="file-body" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <label class="adm-f adm-body">Article<textarea id="f-body_md" rows="22" spellcheck="true"></textarea></label>
+      <p class="adm-hint">Tip: after adding a photo, replace the words &ldquo;Describe the photo&rdquo; with what the photo shows. Use the part after the | as the caption.</p>
+    </div>
+
+    <div id="pane-preview" hidden><div class="journal"><article class="legal guide"><div id="preview"></div></article></div></div>
+
+    <div class="adm-actions">
+      <button type="button" id="b-draft" class="btn btn-outline">Save draft</button>
+      <button type="button" id="b-publish" class="btn btn-primary">Publish</button>
+      <button type="button" id="b-update" class="btn btn-primary" hidden>Update</button>
+      <button type="button" id="b-unpublish" class="btn btn-outline" hidden>Unpublish</button>
+      <a id="live" class="btn btn-outline" href="/blog" target="_blank" rel="noopener" hidden>View live</a>
+      <button type="button" id="b-delete" class="btn adm-danger" hidden>Delete</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

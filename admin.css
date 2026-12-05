@@ -1,0 +1,34 @@
+/* Journal admin (/admin). Private page, not indexed. */
+.adm { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.adm h1 { font-size: clamp(1.4rem, 5vw, 1.9rem); margin: 0; }
+.adm-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.adm-msg { min-height: 1.4rem; margin: 0 0 0.75rem; font-size: 0.9rem; }
+.adm-msg.err { color: #b3261e; } .adm-msg.ok { color: var(--primary); }
+.adm-posts { display: grid; gap: 0.6rem; }
+.adm-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); }
+.adm-row-main { flex: 1; min-width: 0; display: grid; }
+.adm-row-main strong { font-size: 0.95rem; overflow-wrap: anywhere; }
+.adm-sub { font-size: 0.75rem; color: var(--muted-fg); overflow-wrap: anywhere; }
+.adm-pill { font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-fg); }
+.adm-pill.published { color: var(--primary); border-color: var(--primary); }
+.adm-empty, .adm-hint { font-size: 0.85rem; color: var(--muted-fg); }
+.adm-tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+.adm-tabs button { height: 2.5rem; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--fg); font: 600 0.85rem var(--sans); cursor: pointer; }
+.adm-tabs button[aria-selected="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.adm-f { display: grid; gap: 0.35rem; margin-top: 1rem; font-size: 0.85rem; font-weight: 600; }
+.adm-f input, .adm-f textarea { width: 100%; box-sizing: border-box; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); color: var(--fg); font: 400 1rem var(--sans); }
+.adm-f input:focus, .adm-f textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.adm-f input[readonly] { opacity: 0.6; }
+.adm-body textarea { font: 400 0.95rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 22rem; }
+.adm-count { font-size: 0.75rem; font-weight: 400; color: var(--muted-fg); } .adm-count.warn { color: #b3261e; }
+.adm-cover { margin: 1.25rem 0 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 1rem; }
+.adm-cover legend { padding: 0 0.4rem; font-size: 0.85rem; font-weight: 600; }
+.adm-cover-box img { display: block; width: 100%; max-width: 20rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.75rem; margin-bottom: 0.6rem; }
+.adm-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.adm-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.25rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 0.9rem; background: var(--card); position: sticky; top: 0; z-index: 2; }
+.adm-bar button { min-width: 2.5rem; height: 2.5rem; padding: 0 0.7rem; border: 1px solid var(--border); border-radius: 0.6rem; background: transparent; color: var(--fg); font: 600 0.8rem var(--sans); cursor: pointer; }
+.adm-bar button:hover { border-color: var(--primary); }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.adm-danger { background: transparent; color: #b3261e; border-color: #b3261e; margin-left: auto; }
+#preview .jr-body { margin-top: 1rem; }
+.adm [hidden], .legal-top [hidden] { display: none !important; }
