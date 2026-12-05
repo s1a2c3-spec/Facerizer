@@ -6,12 +6,29 @@
     },
     "api/cleanup-guests.js": {
       "maxDuration": 60
+    },
+    "api/blog.js": {
+      "maxDuration": 10
     }
   },
   "crons": [
     {
       "path": "/api/cleanup-guests",
       "schedule": "17 3 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/api/blog"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog?slug=:slug"
+    },
+    {
+      "source": "/sitemap-blog.xml",
+      "destination": "/api/blog?sitemap=1"
     }
   ]
 }

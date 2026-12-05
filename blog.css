@@ -1,0 +1,25 @@
+/* The Facerizer Journal (/blog). Built on legal.css + guide.css */
+.journal { max-width: 48rem; }
+.journal .jr-lead { margin-top: 0.6rem; font-size: 1.05rem; color: var(--muted-fg); }
+.jr-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 680px) { .jr-grid { grid-template-columns: repeat(2, 1fr); } }
+.jr-card { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1.25rem; background: var(--card); color: var(--fg); text-decoration: none; transition: transform .15s, border-color .15s; }
+.jr-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.jr-card h2 { font: 600 1.25rem var(--serif); margin: 0.35rem 0 0; }
+.journal .jr-card p { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted-fg); line-height: 1.6; }
+.jr-meta { font-size: 0.75rem; color: var(--muted-fg); letter-spacing: 0.02em; }
+.jr-more { margin-top: auto; padding-top: 0.9rem; font-size: 0.85rem; font-weight: 600; color: var(--primary); }
+.jr-thumb { display: block; margin: -0.25rem -0.25rem 0.9rem; border-radius: 0.9rem; overflow: hidden; aspect-ratio: 16 / 9; background: var(--muted); }
+.jr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jr-body h2 { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+.jr-body h3 { font: 600 1.05rem var(--serif); margin-top: 1.5rem; }
+.jr-body p, .jr-body li { font-size: 1.02rem; line-height: 1.8; }
+.jr-body ul, .jr-body ol { padding-left: 1.3rem; margin: 0.5rem 0 0; }
+.jr-body blockquote { margin: 1.25rem 0 0; padding: 0.1rem 1.1rem; border-left: 3px solid var(--primary); background: var(--card); border-radius: 0 0.9rem 0.9rem 0; }
+.jr-body hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--border); }
+.jr-body a { color: var(--primary); text-underline-offset: 3px; }
+.jr-fig { margin: 1.5rem 0 0; }
+.jr-fig img { width: 100%; height: auto; display: block; border-radius: 1rem; }
+.jr-fig figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted-fg); }
+.jr-rel { margin-top: 2.5rem; }
+.journal .answer { margin-top: 1.1rem; }

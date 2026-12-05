@@ -20,7 +20,7 @@
     ["menu.explore", "Explore", [
       ["menu.how_it_works", "How it works", "/#how-it-works"], ["menu.features", "Features", "/#features"], ["menu.faq", "FAQ", "/#faq"],
       ["menu.pricing", "Pricing", "/pricing"], ["menu.face_shapes", "Face shapes", "/face-shapes"],
-      ["menu.face_exercises", "Face exercises", "/exercises"], ["menu.example_report", "Example report", "/sample"]]],
+      ["menu.journal", "Journal", "/blog"], ["menu.face_exercises", "Face exercises", "/exercises"], ["menu.example_report", "Example report", "/sample"]]],
     ["menu.company", "Company", [["menu.about", "About us", "/about"], ["menu.contact", "Contact", "/contact"]]],
     ["menu.policies", "Policies", [
       ["menu.privacy", "Privacy Policy", "/privacy"], ["menu.terms", "Terms of Service", "/terms"],

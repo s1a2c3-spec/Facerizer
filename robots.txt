@@ -27,3 +27,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.facerizer.com/sitemap.xml
+Sitemap: https://www.facerizer.com/sitemap-blog.xml
