@@ -39,7 +39,7 @@
       "analyze.title": "Analyze your face", "analyze.start": "Analyze my face", "analyze.report_language": "Report language",
       "analyze.working": "Analyzing your photo. This takes about a minute.", "analyze.retry": "Try another photo",
 
-      "guest.after_first": "Sign up to save this report and get one more free analysis.", "guest.signup": "Sign up free",
+      "guest.after_first": "Sign up free to save this report in your account.", "guest.signup": "Sign up free",
       "guest.keep_note": "Without signing up, this report stays in this browser for 7 days.",
       "guest.try_free": "Your first analysis is free. No sign-up needed.",
       "guest.consent_1": "I am 18 or older and I agree to the ", "guest.consent_2": " and ", "guest.consent_3": ".",
@@ -47,8 +47,6 @@
       "guest.used_title": "Your free analysis without an account is used.", "guest.view_report": "View my report",
       "guest.pending": "Almost done. Open the link we emailed you to finish signing up. Your report is saved.",
       "guest.google_conflict": "This Google account already has a Facerizer account. Please log in instead.",
-      "limit.title": "You have used your 2 free analyses", "limit.text": "Get Pro to run more analyses and open the full report.",
-      "limit.cta": "See Pro plans", "limit.daily": "Today's limit is reached. Please try again tomorrow.",
       "limit.busy": "Free analyses are paused for today because many people are using Facerizer. Please try again tomorrow.",
 
       "pro.line": "Pro unlocks the full version of this.", "pro.box_title": "Go further with Pro",
@@ -305,7 +303,7 @@
       "analyze.title": "Apne face ka analysis karein", "analyze.start": "Mera face analyze karein", "analyze.report_language": "Report ki bhasha",
       "analyze.working": "Aapki photo analyze ho rahi hai. Ismein lagbhag ek minute lagta hai.", "analyze.retry": "Doosri photo try karein",
 
-      "guest.after_first": "Report save karne aur ek aur free analysis lene ke liye sign up karein.", "guest.signup": "Free mein sign up karein",
+      "guest.after_first": "Report ko apne account mein save karne ke liye free sign up karein.", "guest.signup": "Free mein sign up karein",
       "guest.keep_note": "Sign up na karne par ye report 7 din tak is browser mein rahegi.",
       "guest.try_free": "Aapka pehla analysis free hai. Sign up ki zaroorat nahi.",
       "guest.consent_1": "Main 18 saal ya usse bada hoon, aur main ", "guest.consent_2": " aur ", "guest.consent_3": " se sehmat hoon.",
@@ -313,8 +311,6 @@
       "guest.used_title": "Bina account wala aapka free analysis ho chuka hai.", "guest.view_report": "Meri report dekhein",
       "guest.pending": "Bas thoda baaki hai. Sign up poora karne ke liye email mein bheja gaya link kholein. Aapki report save hai.",
       "guest.google_conflict": "Is Google account se pehle se Facerizer account hai. Log in karein.",
-      "limit.title": "Aapke 2 free analysis ho chuke hain", "limit.text": "Aur analysis karne aur poori report kholne ke liye Pro lein.",
-      "limit.cta": "Pro plans dekhein", "limit.daily": "Aaj ki limit poori ho gayi hai. Kal dobara try karein.",
       "limit.busy": "Aaj ke liye free analysis band hain, kyunki bahut log Facerizer use kar rahe hain. Kal dobara try karein.",
 
       "pro.line": "Iska poora version Pro mein milta hai.", "pro.box_title": "Pro ke saath aur aage badhein",
