@@ -10,9 +10,9 @@ const PLAN_LIMITS = {
 };
 
 // Guest mode (Vercel env GUEST_MODE=on). While it is off, everything below behaves exactly as before.
-// ON: a visitor without an account gets 1 analysis (guest), and signing up gives free users 2 in total.
+// ON: a visitor without an account gets 1 analysis (guest). Free is 1 analysis in total, signed up or not.
 const GUEST_LIMITS = { lifetime: 1, daily: 1 };
-const FREE_LIMITS_GUEST_MODE = { lifetime: 2, daily: 2 };
+const FREE_LIMITS_GUEST_MODE = { lifetime: 1, daily: 1 };
 function envInt(name, dflt) {
   const raw = process.env[name];
   if (raw === undefined || raw === "") return dflt;
@@ -396,7 +396,7 @@ module.exports = async function handler(req, res) {
     if (used.length > cap || dayCount > limits.daily) {
       await rest("analyses?id=eq." + analysisId, { method: "DELETE" }).catch(() => {});
       analysisId = null;
-      const msg = isGuest ? "Sign up to unlock one more free analysis." : limits.lifetime ? (GUEST_ON ? "Your 2 free analyses have been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month)." : "Your free analysis has been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month).") : used.length > cap ? (limits.weekly ? "You have used all 7 analyses of your Starter plan. Upgrade to Pro for 25 analyses a month." : "You have used all analyses for this month.") : "You have reached today's limit. Please try again tomorrow.";
+      const msg = isGuest ? "Your free analysis has been used. Sign up free to save your report, then see Starter and Pro for more." : limits.lifetime ? "Your free analysis has been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month)." : used.length > cap ? (limits.weekly ? "You have used all 7 analyses of your Starter plan. Upgrade to Pro for 25 analyses a month." : "You have used all analyses for this month.") : "You have reached today's limit. Please try again tomorrow.";
       return res.status(403).json({ error: "limit", message: msg, plan, ...(isGuest ? { guest: true } : {}) });
     }
 
