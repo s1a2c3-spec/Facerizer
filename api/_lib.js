@@ -3,19 +3,21 @@ const crypto = require("crypto");
 
 // Prices in the smallest unit: paise for INR (x 100) and cents for USD (x 100).
 // The server decides the price, never the browser. India pays INR; everyone else pays USD.
-// Two paid plans: Starter (7 days) and Pro (30 days). Each plan has one period only.
+// Two products:
+//   report = one full report credit (Rs 49 / $2), one time. It opens one report, or pays for one new full analysis.
+//   coach  = a 30-day pass (Rs 99 / $5). No auto-renew: the person buys it again when they want more.
 const PRICES = {
   INR: {
-    starter: { week: 14900 },
-    pro: { month: 39900 },
+    report: { once: 4900 },
+    coach: { month: 9900 },
   },
   USD: {
-    starter: { week: 200 },
-    pro: { month: 500 },
+    report: { once: 200 },
+    coach: { month: 500 },
   },
 };
-// "year" stays only so an old unpaid yearly order can still finish. New orders cannot use it (it is not in PRICES).
-const PERIOD_DAYS = { week: 7, month: 30, year: 365 };
+// "week" and "year" stay only so an old unpaid order (Starter / yearly) can still finish. New orders cannot use them (they are not in PRICES).
+const PERIOD_DAYS = { once: 0, week: 7, month: 30, year: 365 };
 
 const lib = { PRICES, PERIOD_DAYS };
 
@@ -40,7 +42,7 @@ lib.currencyFor = (req) => {
   return { country, currency: !country || country === "IN" ? "INR" : "USD" };
 };
 
-// Prices for a currency in normal units (for showing on the page): 149, 399, 2, 5 ...
+// Prices for a currency in normal units (for showing on the page): 49, 99, 2, 5 ...
 lib.displayPrices = (currency) => {
   const t = PRICES[currency] || PRICES.INR, out = {};
   Object.keys(t).forEach((plan) => {
@@ -92,7 +94,14 @@ lib.checkoutSignature = (orderId, paymentId, signature) => {
   return lib.safeEqual(expected, signature);
 };
 
-// When the payment is confirmed: mark it paid ONCE, then switch the plan on.
+// Calls a server-only database function (see sql/22).
+lib.rpc = async (name, args) => {
+  const r = await lib.rest("rpc/" + name, { method: "POST", body: JSON.stringify(args) });
+  if (!r.ok) throw new Error(name + "_failed_" + r.status);
+  return r.json();
+};
+
+// When the payment is confirmed: mark it paid ONCE, then give what was bought.
 // Safe to call twice (browser and webhook): the second call finds nothing to claim.
 lib.activate = async (orderId, paymentId) => {
   const claim = await lib.rest("payments?razorpay_order_id=eq." + encodeURIComponent(orderId) + "&status=eq.created", {
@@ -106,6 +115,14 @@ lib.activate = async (orderId, paymentId) => {
   const p = rows[0];
 
   try {
+    // Report: open the chosen report. If it cannot be opened (already open, or not found), keep the payment as a credit instead of losing it.
+    if (p.plan === "report") {
+      let unlocked = false;
+      if (p.analysis_id) unlocked = (await lib.rpc("unlock_analysis", { p_uid: p.user_id, p_analysis: p.analysis_id, p_mode: "report" })) === true;
+      if (!unlocked) await lib.rpc("grant_report_credit", { p_uid: p.user_id });
+      return { plan: "report", unlocked, credit: !unlocked, analysis_id: p.analysis_id || null };
+    }
+
     const pr = await lib.rest("profiles?id=eq." + p.user_id + "&select=plan,plan_expires_at");
     const prof = ((await pr.json()) || [])[0];
     if (!prof) throw new Error("no_profile");
@@ -113,13 +130,15 @@ lib.activate = async (orderId, paymentId) => {
     const now = Date.now();
     const currentEnd = prof.plan_expires_at ? new Date(prof.plan_expires_at).getTime() : 0;
     const active = prof.plan !== "free" && currentEnd > now;
-    // Same plan renewed while active: add on top. A new plan (or an upgrade): starts now.
+    // Same plan bought again while active: add on top. A different plan starts now.
     const start = active && prof.plan === p.plan ? currentEnd : now;
     const until = new Date(start + PERIOD_DAYS[p.period] * 86400000).toISOString();
 
     const up = await lib.rest("profiles?id=eq." + p.user_id, { method: "PATCH", body: JSON.stringify({ plan: p.plan, plan_expires_at: until }) });
     if (!up.ok) throw new Error("profile_update_failed");
     await lib.rest("payments?id=eq." + p.id, { method: "PATCH", body: JSON.stringify({ activated_until: until }) });
+    // Coach also opens the reports the person already has (best effort: the pass is already on if this fails).
+    if (p.plan === "coach") { try { await lib.rpc("unlock_all_locked", { p_uid: p.user_id }); } catch (e) {} }
     return { plan: p.plan, until };
   } catch (e) {
     // put the payment back so it can be retried

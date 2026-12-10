@@ -17,10 +17,10 @@ module.exports = async function handler(req, res) {
     const orderId = String(b.razorpay_order_id || ""), paymentId = String(b.razorpay_payment_id || ""), sig = String(b.razorpay_signature || "");
     if (!/^order_\w+$/.test(orderId) || !/^pay_\w+$/.test(paymentId) || !sig) return res.status(400).json({ error: "Missing payment details" });
 
-    const pr = await lib.rest("payments?razorpay_order_id=eq." + encodeURIComponent(orderId) + "&user_id=eq." + user.id + "&select=id,status,plan,period,amount,activated_until");
+    const pr = await lib.rest("payments?razorpay_order_id=eq." + encodeURIComponent(orderId) + "&user_id=eq." + user.id + "&select=id,status,plan,period,amount,activated_until,analysis_id");
     const row = ((await pr.json()) || [])[0];
     if (!row) return res.status(404).json({ error: "Order not found" });
-    if (row.status === "paid") return res.status(200).json({ ok: true, already: true, plan: row.plan, until: row.activated_until });
+    if (row.status === "paid") return res.status(200).json({ ok: true, already: true, plan: row.plan, until: row.activated_until, analysis_id: row.analysis_id || null });
 
     if (!lib.checkoutSignature(orderId, paymentId, sig)) return res.status(400).json({ error: "Payment could not be verified" });
 
@@ -37,8 +37,8 @@ module.exports = async function handler(req, res) {
     if (pay.json.status !== "captured") return res.status(402).json({ error: "The payment is not complete yet. If money was taken, your plan will switch on within a few minutes." });
 
     const done = await lib.activate(orderId, paymentId);
-    const out = done.already ? { plan: row.plan, until: row.activated_until } : done;
-    return res.status(200).json({ ok: true, plan: out.plan, until: out.until });
+    const out = done.already ? { plan: row.plan, until: row.activated_until, analysis_id: row.analysis_id || null } : done;
+    return res.status(200).json({ ok: true, plan: out.plan, until: out.until || null, unlocked: Boolean(out.unlocked), credit: Boolean(out.credit), analysis_id: out.analysis_id || null });
   } catch (x) {
     return res.status(500).json({ error: "Payment received, but we could not switch on your plan yet. Please refresh in a minute, or contact us.", detail: String((x && x.message) || x).slice(0, 200) });
   }
