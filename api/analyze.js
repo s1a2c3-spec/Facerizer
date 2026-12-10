@@ -500,7 +500,7 @@ module.exports = async function handler(req, res) {
     };
     const fullResult = { ...core, strengths: full.strengths, improvements: full.improvements, features: full.features, hairstyles: full.hairstyles, glasses: full.glasses, grooming: full.grooming, skincare: full.skincare, plan_weeks: full.plan };
     const visible = plan === "free"
-      ? { ...core, strengths: full.strengths.slice(0, 3), hairstyles: full.hairstyles.slice(0, 2), glasses: full.glasses.slice(0, 2), grooming: full.grooming.slice(0, 2) }
+      ? { ...core, strengths: full.strengths.slice(0, 1), hairstyles: full.hairstyles.slice(0, 1), glasses: [], grooming: [] }
       : fullResult;
 
     const up = await rest("analyses?id=eq." + analysisId, {
