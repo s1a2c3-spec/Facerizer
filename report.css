@@ -26,6 +26,7 @@
 .fb select { height: 1.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--fg); font: 400 0.75rem var(--sans); padding: 0 0.6rem; }
 
 .dl-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.dl-row[hidden] { display: none; }
 #dl-box { margin-top: 0; margin-bottom: 1rem; }
 
 /* Hairstyle illustration in a result row */

@@ -109,7 +109,7 @@
     var d = el("div", "locked");
     d.appendChild(document.createTextNode(text));
     d.appendChild(document.createElement("br"));
-    var a = el("a", "", "Unlock with Pro"); a.href = "/#pricing";
+    var a = el("a", "", "Unlock the full report"); a.href = "/#pricing";
     d.appendChild(a);
     return d;
   }
@@ -144,8 +144,8 @@
   $("dl-barber").addEventListener("click", function () { download("barber"); });
   $("dl-full").addEventListener("click", function () { download("full"); });
 
-  // Exercise starter: 3 easy exercises and how to begin, in the report language. Same for every plan.
-  function renderExercises(r) {
+  // Exercise starter: 3 easy exercises (1 on the free report) and how to begin, in the report language.
+  function renderExercises(r, isFree) {
     var D = window.FZ_EX, sec = $("ex-sec"), box = $("r-ex");
     if (!D || !box) { if (sec) { sec.hidden = true; } return; }
     var lang = (r && D.ui[r.language]) ? r.language : "en", L = D.ui[lang];
@@ -153,7 +153,7 @@
     box.textContent = "";
     box.appendChild(el("p", "card-text", L.intro));
     var grid = el("div", "fgrid");
-    D.starter.forEach(function (id) {
+    (isFree ? D.starter.slice(0, 1) : D.starter).forEach(function (id) {
       var e = byId[id]; if (!e) { return; }
       var t = e.t[lang], c = el("div", "fcard");
       c.appendChild(el("h3", "", t.n));
@@ -182,7 +182,7 @@
     $("dl-box").hidden = false;
     if (isFree) {
       $("dl-buttons").hidden = true;
-      var dl = $("dl-locked"); dl.hidden = false; dl.textContent = ""; dl.appendChild(locked("The barber card and PDF report are part of Pro."));
+      var dl = $("dl-locked"); dl.hidden = false; dl.textContent = ""; dl.appendChild(locked("The barber card and PDF download are in the full report."));
     }
     $("r-date").textContent = "Analyzed " + new Date(created).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -202,7 +202,7 @@
     // strengths and improvements
     fill("r-strengths", (r.strengths || []).map(function (s) { return row(s.icon, "", s.title, s.text); }));
     if (r.improvements && r.improvements.length) fill("r-improve", r.improvements.map(function (s) { return row("harmony", "", s.title, s.text); }));
-    else fill("r-improve", [locked("Areas to refine, with a practical fix for each, are part of Pro.")]);
+    else fill("r-improve", [locked("Areas to refine, with a practical fix for each, are in the full report.")]);
 
     try { (window.fzTrack || function (n, p) { (window.fzQ = window.fzQ || []).push([n, p]); })("report_view", { plan: isFree ? "free" : "paid" }); } catch (e) {}
     // Your recommendations: Hairstyles, Glasses, Grooming tips, Feature by feature (see recs.js)
@@ -231,7 +231,7 @@
       });
       sk.appendChild(cols);
       sk.appendChild(el("p", "fine", r.skincare.note));
-    } else sk.appendChild(locked("A simple morning and evening skincare routine is part of Pro."));
+    } else sk.appendChild(locked("A simple morning and evening skincare routine is in the full report."));
 
     // plan
     var pl = $("r-plan"); pl.textContent = "";
@@ -243,9 +243,9 @@
       });
       var go = el("a", "ex-link", "Open your checklist and daily routine"); go.href = "/plan"; go.style.marginTop = "1rem";
       pl.appendChild(go);
-    } else pl.appendChild(locked("Your personalized 30-day plan is part of Pro."));
+    } else pl.appendChild(locked("Your day-by-day plan is in the full report."));
 
-    try { renderExercises(r); } catch (e) { var xs = $("ex-sec"); if (xs) { xs.hidden = true; } }
+    try { renderExercises(r, isFree); } catch (e) { var xs = $("ex-sec"); if (xs) { xs.hidden = true; } }
 
     $("upsell").hidden = !isFree || isGuest;
     guestUi();

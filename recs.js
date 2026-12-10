@@ -354,14 +354,14 @@
     var vh = r.visible_hair || {}, hairWord = vh.type && vh.type !== "unclear" ? vh.type : "";
     if (r.hairstyles && r.hairstyles.length) {
       var subH = hairWord && shape ? T("recs.hair.sub", { hair: hairWord, shape: shape }) : shape ? T("recs.hair.sub2", { shape: shape }) : T("recs.hair.t");
-      root.appendChild(section("hair", T("recs.hair.t"), subH, T("recs.badge_picks", { n: r.hairstyles.length }), P.hair, hairPanel(r, o)));
+      root.appendChild(section("hair", T("recs.hair.t"), subH, T(r.hairstyles.length === 1 ? "recs.badge_pick" : "recs.badge_picks", { n: r.hairstyles.length }), P.hair, hairPanel(r, o)));
     }
-    if (r.glasses && r.glasses.length) {
+    if ((r.glasses && r.glasses.length) || o.isFree) {   // free reports show this section locked
       var subG = shape ? T("recs.glasses.sub", { shape: shape }) : T("recs.glasses.sub2");
-      root.appendChild(section("glasses", T("recs.glasses.t"), subG, T("recs.badge_picks", { n: r.glasses.length }), P.glasses, glassesPanel(r, o)));
+      root.appendChild(section("glasses", T("recs.glasses.t"), subG, r.glasses && r.glasses.length ? T("recs.badge_picks", { n: r.glasses.length }) : T("recs.badge_pro"), P.glasses, glassesPanel(r, o)));
     }
-    if (r.grooming && r.grooming.length) {
-      root.appendChild(section("groom", T("recs.groom.t"), T("recs.groom.sub"), T("recs.badge_tips", { n: r.grooming.length }), P.groom, groomPanel(r, o)));
+    if ((r.grooming && r.grooming.length) || o.isFree) {
+      root.appendChild(section("groom", T("recs.groom.t"), T("recs.groom.sub"), r.grooming && r.grooming.length ? T("recs.badge_tips", { n: r.grooming.length }) : T("recs.badge_pro"), P.groom, groomPanel(r, o)));
     }
     var nFeat = r.features ? FEATS.filter(function (k) { return r.features[k]; }).length : 0;
     root.appendChild(section("feat", T("recs.feat.t"), T("recs.feat.sub"), r.features ? T("recs.badge_notes", { n: nFeat }) : T("recs.badge_pro"), P.feat, featPanel(r, o)));
