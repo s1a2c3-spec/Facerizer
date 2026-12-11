@@ -5,6 +5,9 @@
 
 const PLAN_LIMITS = {
   free: { lifetime: 1, daily: 1 },
+  // Coach (30-day pass): 4 analyses in any 30 days, up to 2 a day, all with the full report.
+  coach: { monthly: 4, daily: 2, rolling30: true },
+  // Old plans: not sold any more, kept so an account that still has one keeps working until it ends.
   starter: { weekly: 7, daily: 3 },
   pro: { monthly: 25, daily: 5 },
 };
@@ -319,8 +322,13 @@ module.exports = async function handler(req, res) {
     });
 
   let analysisId = null;
+  let usedCredit = null; // the user id whose report credit was spent on this analysis (given back if it fails)
   const usageTotal = { prompt: 0, output: 0, thoughts: 0, calls: 0 };
   const failWith = async (status, error, detail) => {
+    if (usedCredit) {
+      const who = usedCredit; usedCredit = null;
+      await rest("rpc/grant_report_credit", { method: "POST", body: JSON.stringify({ p_uid: who }) }).catch(() => {});
+    }
     if (analysisId) {
       const patch = { status: "failed", error: String(detail || error).slice(0, 300) };
       if (usageTotal.calls > 0) patch.usage = usageTotal;
@@ -387,23 +395,36 @@ module.exports = async function handler(req, res) {
     analysisId = ((await ins.json()) || [])[0].id;
 
     const now = Date.now();
-    // Free: all time. Starter: the last 7 days. Pro: the current calendar month.
-    const periodStart = limits.lifetime ? null : limits.weekly ? new Date(now - 7 * 24 * 3600 * 1000).toISOString() : new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString();
+    // Free: all time. Starter: the last 7 days. Coach: the last 30 days. Pro: the current calendar month.
+    const periodStart = limits.lifetime ? null : limits.weekly ? new Date(now - 7 * 24 * 3600 * 1000).toISOString() : limits.rolling30 ? new Date(now - 30 * 24 * 3600 * 1000).toISOString() : new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString();
     const q = "analyses?user_id=eq." + uid + "&status=in.(done,processing)&select=id,status,created_at&limit=500" + (periodStart ? "&created_at=gte." + encodeURIComponent(periodStart) : "");
     const used = ((await (await rest(q)).json()) || []).filter((r) => r.status === "done" || now - new Date(r.created_at).getTime() < 5 * 60 * 1000);
     const dayCount = used.filter((r) => now - new Date(r.created_at).getTime() < 24 * 3600 * 1000).length;
     const cap = limits.lifetime || limits.weekly || limits.monthly;
+    let runPlan = plan; // "report" when a report credit pays for this analysis
     if (used.length > cap || dayCount > limits.daily) {
-      await rest("analyses?id=eq." + analysisId, { method: "DELETE" }).catch(() => {});
-      analysisId = null;
-      const msg = isGuest ? "Your free analysis has been used. Sign up free to save your report, then see Starter and Pro for more." : limits.lifetime ? "Your free analysis has been used. Upgrade to Starter (7 analyses in 7 days) or Pro (25 a month)." : used.length > cap ? (limits.weekly ? "You have used all 7 analyses of your Starter plan. Upgrade to Pro for 25 analyses a month." : "You have used all analyses for this month.") : "You have reached today's limit. Please try again tomorrow.";
-      return res.status(403).json({ error: "limit", message: msg, plan, ...(isGuest ? { guest: true } : {}) });
+      // A person on the free plan who has a report credit can run a new full analysis with it.
+      if (plan === "free" && !isGuest) {
+        try {
+          const ok = await rest("rpc/use_report_credit", { method: "POST", body: JSON.stringify({ p_uid: uid }) });
+          if (ok.ok && (await ok.json()) === true) {
+            usedCredit = uid; runPlan = "report";
+            await rest("analyses?id=eq." + analysisId, { method: "PATCH", body: JSON.stringify({ plan: "report" }) });
+          }
+        } catch (e) {}
+      }
+      if (!usedCredit) {
+        await rest("analyses?id=eq." + analysisId, { method: "DELETE" }).catch(() => {});
+        analysisId = null;
+        const msg = isGuest ? "Your free analysis has been used. Sign up free to save your report, then unlock the full report or get Coach." : limits.lifetime ? "Your free analysis has been used. Get a full report for a new analysis, or Coach for more." : plan === "coach" ? (used.length > cap ? "You have used your 4 Coach analyses of the last 30 days. A new one opens as the oldest one passes 30 days." : "You have reached today's limit. Please try again tomorrow.") : used.length > cap ? (limits.weekly ? "You have used all 7 analyses of your Starter plan." : "You have used all analyses for this month.") : "You have reached today's limit. Please try again tomorrow.";
+        return res.status(403).json({ error: "limit", message: msg, plan, ...(isGuest ? { guest: true } : {}) });
+      }
     }
 
     // Daily caps on free analyses (only while GUEST_MODE is on). 0 = no cap. They protect the AI bill.
     //   GUEST_DAILY_CAP: analyses by guests in the last 24 hours (default 50)
     //   FREE_DAILY_CAP:  all free-plan analyses, guests and signed-up free users together, in the last 24 hours (default 100)
-    if (GUEST_ON && plan === "free") {
+    if (GUEST_ON && plan === "free" && !usedCredit) {
       const since = encodeURIComponent(new Date(now - 24 * 3600 * 1000).toISOString());
       const recent = (rows) => (rows || []).filter((r) => r.status === "done" || now - new Date(r.created_at).getTime() < 5 * 60 * 1000).length;
       const guestCap = envInt("GUEST_DAILY_CAP", 50), freeCap = envInt("FREE_DAILY_CAP", 100);
@@ -488,7 +509,7 @@ module.exports = async function handler(req, res) {
     // 9. Build the result
     const faceShape = shape || { type: full.face_shape_estimate || "Oval", confidence: 55 };
     const core = {
-      plan,
+      plan: runPlan,
       language: lang,
       score: scores ? scores.overall : null,
       sub_scores: scores ? { harmony: scores.harmony, proportion: scores.proportion, symmetry: scores.symmetry } : null,
@@ -499,9 +520,10 @@ module.exports = async function handler(req, res) {
       recs_why: full.recs_why,
     };
     const fullResult = { ...core, strengths: full.strengths, improvements: full.improvements, features: full.features, hairstyles: full.hairstyles, glasses: full.glasses, grooming: full.grooming, skincare: full.skincare, plan_weeks: full.plan };
-    const visible = plan === "free"
+    // Free: a short report. Report credit: the full report with the first week of the plan. Coach (and old plans): everything.
+    const visible = runPlan === "free"
       ? { ...core, strengths: full.strengths.slice(0, 1), hairstyles: full.hairstyles.slice(0, 1), glasses: [], grooming: [] }
-      : fullResult;
+      : runPlan === "report" ? { ...fullResult, plan_weeks: (full.plan || []).slice(0, 1) } : fullResult;
 
     const up = await rest("analyses?id=eq." + analysisId, {
       method: "PATCH",
