@@ -93,8 +93,8 @@
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
       var href = a.getAttribute("href") || "", page = window.location.pathname.replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 30) || "home";
       if (/^\/checkout(\?|$)/.test(href)) {
-        var m = /[?&]plan=(starter|pro)\b/.exec(href), per = /[?&](?:period|billing)=(week|month)\b/.exec(href);
-        track("select_plan", { plan: m ? m[1] : "", period: per ? per[1] : "" });
+        var m = /[?&]plan=(report|coach)\b/.exec(href), per = m ? (m[1] === "coach" ? "month" : "once") : "";
+        track("select_plan", { plan: m ? m[1] : "", period: per });
       } else if (/^\/analyze(\/|\?|#|$)/.test(href)) track("cta_analyze", { page: page });
       else if (/^\/signup(\?|#|$)/.test(href)) track("signup_click", { page: page });
       else if (/^\/profile(\?|#|$)/.test(href)) track("profile_cta_click");
