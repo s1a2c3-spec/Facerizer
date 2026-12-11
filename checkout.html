@@ -27,18 +27,18 @@
     <p id="state" class="card-text" style="margin-top:2rem">Loading...</p>
 
     <div id="chooser" hidden class="co-card">
-      <h1>Choose a plan</h1>
-      <p class="card-text">Pick the plan you want to buy.</p>
+      <h1>What would you like?</h1>
+      <p class="card-text">Pick what you want to buy.</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-        <a class="btn btn-primary" href="/checkout?plan=pro">Choose Pro</a>
-        <a class="btn btn-outline" href="/checkout?plan=starter">Choose Starter</a>
+        <a class="btn btn-primary" href="/checkout?plan=report">Full report</a>
+        <a class="btn btn-outline" href="/checkout?plan=coach">Coach</a>
       </div>
     </div>
 
     <div id="box" hidden>
       <div class="co-card" id="card">
-        <h1 id="co-title">Pro plan</h1>
-        <div class="co-price" id="co-price">&#8377;399</div>
+        <h1 id="co-title">Full report</h1>
+        <div class="co-price" id="co-price">&#8377;49</div>
         <ul class="co-list" id="co-list"></ul>
         <div class="co-info" id="co-info" hidden></div>
         <div class="co-test" id="co-test" hidden></div>
@@ -52,7 +52,7 @@
     <div id="done" hidden class="co-card">
       <h1>Payment received</h1>
       <p class="card-text" id="done-text"></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem">
+      <div id="done-links" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem">
         <a class="btn btn-primary" href="/account">Go to my dashboard</a>
         <a class="btn btn-outline" href="/analyze/">Analyze my face</a>
       </div>

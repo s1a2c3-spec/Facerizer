@@ -234,7 +234,7 @@
       if (err) { console.error(err); return state("Could not load your progress (" + err.message + "). Run m6-plan.sql in Supabase if you have not.", true); }
       var plan = (out[0].data && out[0].data.plan) || "free";
       var pe = out[0].data && out[0].data.plan_expires_at;
-      if (!((plan === "starter" || plan === "pro") && pe && new Date(pe).getTime() > Date.now())) { $("state").hidden = true; $("locked").hidden = false; return; }
+      if (!((plan === "coach" || plan === "starter" || plan === "pro") && pe && new Date(pe).getTime() > Date.now())) { $("state").hidden = true; $("locked").hidden = false; return; }
       var days = {}; (out[2].data || []).forEach(function (x) { days[x.day] = true; });
       var tasks = (out[3].data || []).map(function (x) { return x.done_at; });
       render(build(out[1].data || [], days, tasks, !!(out[0].data && out[0].data.hide_scores)), false);

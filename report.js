@@ -31,7 +31,7 @@
   var profile = null; // saved choices from the grooming_profile table. null = table not set up yet, so the new controls stay hidden
   var isGuest = false; // true for a visitor who analysed without an account (guest mode)
 
-  // Guest: show the sign-up box, hide Dashboard / New analysis / Pro upsell (a guest has no dashboard).
+  // Guest: show the sign-up box, hide Dashboard / New analysis / the unlock upsell (a guest has no dashboard).
   function guestUi() {
     var box = $("guest-box");
     if (!box) return;
@@ -105,11 +105,13 @@
     li.appendChild(ico); li.appendChild(tx);
     return li;
   }
+  // Where "unlock" goes: a visitor without an account signs up first; everyone else pays for this report.
+  function unlockHref() { return isGuest || !analysisIdRef ? "/signup" : "/checkout?plan=report&analysis=" + encodeURIComponent(analysisIdRef); }
   function locked(text) {
     var d = el("div", "locked");
     d.appendChild(document.createTextNode(text));
     d.appendChild(document.createElement("br"));
-    var a = el("a", "", "Unlock the full report"); a.href = "/#pricing";
+    var a = el("a", "", "Unlock the full report"); a.href = unlockHref();
     d.appendChild(a);
     return d;
   }
@@ -216,7 +218,7 @@
       hairArt: hairArt,
       onBarber: function () { download("barber"); },
       planHref: r.plan_weeks && r.plan_weeks.length ? "/plan" : null,
-      proHref: "/#pricing",
+      proHref: unlockHref(),
       cardId: "fz-card"
     });
 
@@ -248,6 +250,14 @@
     try { renderExercises(r, isFree); } catch (e) { var xs = $("ex-sec"); if (xs) { xs.hidden = true; } }
 
     $("upsell").hidden = !isFree || isGuest;
+    var ua = $("upsell").querySelector("a"); if (ua) ua.href = unlockHref();
+    if (isFree && !isGuest) {
+      // show the price on the button (the server knows the visitor's currency)
+      fetch("/api/create-order").then(function (x) { return x.json(); }).then(function (j) {
+        if (!j || !j.prices || !j.prices.report || !ua) return;
+        var n = j.prices.report.once; ua.textContent = "Unlock the full report for " + (j.currency === "USD" ? "$" + n : "\u20B9" + n);
+      }).catch(function () {});
+    }
     guestUi();
     $("state").hidden = true;
     $("report").hidden = false;

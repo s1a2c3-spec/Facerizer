@@ -138,11 +138,11 @@
       tl.appendChild(li);
     });
     var pill = $("plan-pill");
-    pill.textContent = hasPlan ? "In progress" : (r ? "Starter and Pro" : "Not started");
+    pill.textContent = hasPlan ? "In progress" : (r ? "Full report" : "Not started");
     pill.className = "pill" + (hasPlan ? " active" : "");
     $("plan-note").textContent = hasPlan
       ? "Your plan is built from your analysis. Open your full report for every task."
-      : (r ? "Starter and Pro include a personalized 30-day plan built from your analysis." : "Your plan is built from your own analysis, so it starts after your first one.");
+      : (r ? "The full report includes a 7-day plan, and Coach a 30-day plan, both built from your analysis." : "Your plan is built from your own analysis, so it starts after your first one.");
     var oldPl = $("plan-link"); if (oldPl) oldPl.remove();
     if (hasPlan && r.id) {
       var pl2 = el("a", "card-link", "Open your checklist");
@@ -362,7 +362,7 @@
         var li = el("li", "row2");
         var ico = el("span", "ico"); ico.innerHTML = ICONS.harmony;
         var tx = el("div", "tx");
-        tx.appendChild(el("strong", "", ({ starter: "Starter", premium: "Premium" }[p.plan] || "Pro") + " - " + ({ week: "7 days", year: "1 year" }[p.period] || "1 month")));
+        tx.appendChild(el("strong", "", ({ report: "Full report", coach: "Coach", starter: "Starter", premium: "Premium" }[p.plan] || "Pro") + " - " + ({ once: "one time", week: "7 days", year: "1 year" }[p.period] || "30 days")));
         tx.appendChild(el("span", "d", fmtDate(p.paid_at || p.created_at) + "  -  " + (p.currency === "USD" ? "$" + (p.amount / 100).toFixed(2) : "Rs. " + Math.round(p.amount / 100).toLocaleString("en-IN"))));
         li.appendChild(ico); li.appendChild(tx); list.appendChild(li);
       });
@@ -389,7 +389,7 @@
 
   // Progress and Before and after: "Open" for an active Starter or Pro plan, "See Starter and Pro" for everyone else
   function setAccess(plan, until) {
-    var paid = (plan === "starter" || plan === "pro") && !!until && new Date(until).getTime() > Date.now();
+    var paid = (plan === "coach" || plan === "starter" || plan === "pro") && !!until && new Date(until).getTime() > Date.now();
     ["prog-cta", "cmp-cta"].forEach(function (id) {
       var box = $(id); if (!box) return;
       box.querySelector("[data-open]").hidden = !paid;
@@ -398,16 +398,30 @@
     });
   }
 
+  // Report credits: bought with the Full report (Rs 49 / $2) and used for one new full analysis.
+  function showCredits() {
+    var n = $("credit-note"); if (!n) return;
+    sb.auth.getSession().then(function (r) {
+      var s = r.data && r.data.session; if (!s) return;
+      return fetch("/api/create-order", { headers: { Authorization: "Bearer " + s.access_token } }).then(function (x) { return x.json(); }).then(function (j) {
+        var c = Number(j && j.credits) || 0; if (!c) return;
+        n.textContent = "You have " + c + " report credit" + (c === 1 ? "" : "s") + ". Your next analysis will use one and show the full report.";
+        n.hidden = false;
+      });
+    }).catch(function () {});
+  }
+
   function updateChip(plan, until) {
     var chip = $("plan-chip"); if (!chip) return;
-    var names = { free: "Free", starter: "Starter", pro: "Pro" }, caps = { free: 1, starter: 7, pro: 25 };
+    var names = { free: "Free", coach: "Coach", starter: "Starter", pro: "Pro" }, caps = { free: 1, coach: 4, starter: 7, pro: 25 };
     if (!names[plan]) plan = "free";
     var q = sb.from("analyses").select("id", { count: "exact", head: true }).eq("status", "done");
     if (plan === "starter") q = q.gte("created_at", new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString());
+    else if (plan === "coach") q = q.gte("created_at", new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString());
     else if (plan !== "free") { var d = new Date(); q = q.gte("created_at", new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()); }
     q.then(function (res) {
       var used = res.count || 0;
-      chip.textContent = names[plan] + " plan \u00b7 " + used + " of " + caps[plan] + " analyses used" + (plan === "free" ? "" : plan === "starter" ? " in the last 7 days" : " this month") + (until && plan !== "free" ? " \u00b7 until " + fmtDate(until) : "");
+      chip.textContent = names[plan] + " plan \u00b7 " + used + " of " + caps[plan] + " analyses used" + (plan === "free" ? "" : plan === "starter" ? " in the last 7 days" : plan === "coach" ? " in the last 30 days" : " this month") + (until && plan !== "free" ? " \u00b7 until " + fmtDate(until) : "");
     });
   }
 
@@ -464,6 +478,7 @@
       form.elements["hide_scores"].checked = !!p.hide_scores;
       hideScores = !!p.hide_scores;
       updateChip(p.plan || "free", p.plan_expires_at);
+      showCredits();
       if (!demo) setAccess(p.plan || "free", p.plan_expires_at);
       paintHeader(user, p.display_name);
       paint(demo ? SAMPLE : latest, hideScores);

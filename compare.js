@@ -161,7 +161,7 @@
       if (err) { console.error(err); return state("Could not load your data (" + err.message + ").", true); }
       var plan = (out[0].data && out[0].data.plan) || "free";
       var pe = out[0].data && out[0].data.plan_expires_at;
-      if (!((plan === "starter" || plan === "pro") && pe && new Date(pe).getTime() > Date.now())) { $("state").hidden = true; $("locked").hidden = false; return; }
+      if (!((plan === "coach" || plan === "starter" || plan === "pro") && pe && new Date(pe).getTime() > Date.now())) { $("state").hidden = true; $("locked").hidden = false; return; }
       hide = !!(out[0].data && out[0].data.hide_scores);
       taskDates = (out[3].data || []).map(function (x) { return x.done_at; });
       dayKeys = (out[2].data || []).map(function (x) { return x.day; });

@@ -18,7 +18,7 @@
 
   var S = {
     en: {
-      "common.free": "Free", "common.pro": "Pro", "common.plan": "Plan", "common.report": "Report",
+      "common.free": "Free", "common.plan": "Plan", "common.report": "Report",
       "common.download": "Download", "common.close": "Close", "common.cancel": "Cancel", "common.confirm": "Confirm",
       "common.back": "Back", "common.next": "Next", "common.save": "Save", "common.loading": "Loading...",
       "common.try_again": "Try again", "common.language": "Language", "common.lang_en": "English", "common.lang_hinglish": "Hinglish",
@@ -48,10 +48,6 @@
       "guest.pending": "Almost done. Open the link we emailed you to finish signing up. Your report is saved.",
       "guest.google_conflict": "This Google account already has a Facerizer account. Please log in instead.",
       "limit.busy": "Free analyses are paused for today because many people are using Facerizer. Please try again tomorrow.",
-
-      "pro.line": "Pro unlocks the full version of this.", "pro.box_title": "Go further with Pro",
-      "pro.box_text": "Pro gives you 25 analyses a month, the full report, a 30-day plan and a barber card.", "pro.cta": "See Pro",
-      "pro.included_free": "Included in Free", "pro.included_pro": "Part of Pro",
 
       "result.hairstyles": "Hairstyles", "result.glasses": "Glasses", "result.grooming": "Grooming tips", "result.skincare": "Skincare routine", "result.features": "Feature by feature",
       "result.why_you": "Why this suits you", "result.tell_barber": "Tell your barber", "result.add_plan": "Add to plan", "result.add_barber_card": "Add to barber card",
@@ -130,7 +126,7 @@
       "recs.lock_glasses": "Your glasses picks are in the full report.",
       "recs.lock_groom": "Your beard and grooming tips are in the full report.",
       "recs.lock_feat": "A feature-by-feature breakdown of eyes, brows, nose, lips, jaw, chin, cheekbones and skin appearance is in the full report.",
-      "recs.unlock": "Unlock with Pro",
+      "recs.unlock": "Unlock the full report",
       "recs.see_pro": "See the full report",
       "recs.barber": "Barber card (PDF)",
       "recs.barber_lock": "The barber card and PDF download are in the full report.",
@@ -142,7 +138,7 @@
       "recs.go_feat": "See feature notes",
       "recs.next_plan": "Ready to put this into practice?",
       "recs.go_plan": "Open your 30-day plan",
-      "recs.next_plan_free": "A daily routine and a 30-day plan are part of Pro.",
+      "recs.next_plan_free": "A day-by-day plan is in the full report, and a 30-day plan in Coach.",
       "recs.see_card": "See it on the photo card",
       "recs.feat_note": "These are general cosmetic notes from one photo. They are not a skin check or medical advice.",
       "recs.closed": "Closed",
@@ -282,7 +278,7 @@
     },
 
     hinglish: {
-      "common.free": "Free", "common.pro": "Pro", "common.plan": "Plan", "common.report": "Report",
+      "common.free": "Free", "common.plan": "Plan", "common.report": "Report",
       "common.download": "Download", "common.close": "Band karein", "common.cancel": "Cancel karein", "common.confirm": "Confirm karein",
       "common.back": "Peeche", "common.next": "Aage", "common.save": "Save karein", "common.loading": "Load ho raha hai...",
       "common.try_again": "Dobara try karein", "common.language": "Bhasha", "common.lang_en": "English", "common.lang_hinglish": "Hinglish",
@@ -312,10 +308,6 @@
       "guest.pending": "Bas thoda baaki hai. Sign up poora karne ke liye email mein bheja gaya link kholein. Aapki report save hai.",
       "guest.google_conflict": "Is Google account se pehle se Facerizer account hai. Log in karein.",
       "limit.busy": "Aaj ke liye free analysis band hain, kyunki bahut log Facerizer use kar rahe hain. Kal dobara try karein.",
-
-      "pro.line": "Iska poora version Pro mein milta hai.", "pro.box_title": "Pro ke saath aur aage badhein",
-      "pro.box_text": "Pro mein har mahine 25 analysis, poori report, 30-day plan aur barber card milta hai.", "pro.cta": "Pro dekhein",
-      "pro.included_free": "Free mein shamil", "pro.included_pro": "Pro ka hissa",
 
       "result.hairstyles": "Hairstyles", "result.glasses": "Glasses", "result.grooming": "Grooming tips", "result.skincare": "Skincare routine", "result.features": "Feature by feature",
       "result.why_you": "Ye aapke liye kyun sahi hai", "result.tell_barber": "Barber ko ye bolein", "result.add_plan": "Plan mein jodein", "result.add_barber_card": "Barber card mein jodein",
@@ -394,7 +386,7 @@
       "recs.lock_glasses": "Aapke glasses picks full report mein hain.",
       "recs.lock_groom": "Aapki beard aur grooming tips full report mein hain.",
       "recs.lock_feat": "Eyes, eyebrows, naak, hont, jaw, chin, cheekbones aur skin ka feature-by-feature breakdown full report mein hai.",
-      "recs.unlock": "Pro se kholein",
+      "recs.unlock": "Full report kholein",
       "recs.see_pro": "Full report dekhein",
       "recs.barber": "Barber card (PDF)",
       "recs.barber_lock": "Barber card aur PDF download full report mein hain.",
@@ -406,7 +398,7 @@
       "recs.go_feat": "Feature notes dekhein",
       "recs.next_plan": "Isse kaam mein lene ke liye taiyar hain?",
       "recs.go_plan": "Apna 30-day plan kholein",
-      "recs.next_plan_free": "Roz ka routine aur 30-day plan Pro mein hain.",
+      "recs.next_plan_free": "Roz ka plan full report mein hai, aur 30-day plan Coach mein.",
       "recs.see_card": "Photo card par dekhein",
       "recs.feat_note": "Ye ek photo se bane general cosmetic notes hain. Ye skin ki jaanch ya medical salah nahi hain.",
       "recs.closed": "Band",

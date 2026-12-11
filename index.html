@@ -67,8 +67,8 @@
       "featureList": ["Face shape detection", "Facial feature analysis", "Hairstyle recommendations", "Beard and grooming recommendations", "Glasses recommendations", "General skincare guidance", "30-day improvement plan", "Report history", "PDF report"],
       "offers": [
         { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://www.facerizer.com/#pricing" },
-        { "@type": "Offer", "name": "Starter", "price": "149", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://www.facerizer.com/#pricing" },
-        { "@type": "Offer", "name": "Pro", "price": "399", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://www.facerizer.com/#pricing" }
+        { "@type": "Offer", "name": "Full report", "price": "49", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://www.facerizer.com/#pricing" },
+        { "@type": "Offer", "name": "Coach (30 days)", "price": "99", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://www.facerizer.com/#pricing" }
       ]
     },
     {
@@ -89,7 +89,7 @@
         { "@type": "Question", "name": "What is Facerizer?", "acceptedAnswer": { "@type": "Answer", "text": "Facerizer is an AI grooming and style coach. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan." } },
         { "@type": "Question", "name": "How does AI face shape detection work?", "acceptedAnswer": { "@type": "Answer", "text": "The photo is checked for quality, then facial landmarks are used to measure proportions such as forehead, mid-face, lower face and width. These measurements are used to classify your face shape (oval, round, square, rectangle, heart, diamond or triangle), and AI explains what suits it." } },
         { "@type": "Question", "name": "Is Facerizer a beauty rating?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations." } },
-        { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can run one free analysis. It includes your face shape, top strengths, and 2 hairstyle, 2 glasses and 2 grooming picks. Pro, with full reports and plans, starts at ₹399 a month. Prices include GST." } },
+        { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can run one free analysis. It shows your face shape, your top strength and 1 hairstyle with the words to tell your barber. The full report costs ₹49 one time, and Coach, with a 30-day plan, costs ₹99 for 30 days. Prices include GST." } },
         { "@type": "Question", "name": "What happens to my photo?", "acceptedAnswer": { "@type": "Answer", "text": "Your photo is stored privately and shown only to you. We never sell or share face photos, and we do not use them to train AI unless you choose to opt in. You can delete a photo or your whole account at any time." } },
         { "@type": "Question", "name": "Can it tell me about my skin health?", "acceptedAnswer": { "@type": "Answer", "text": "No. Skin notes describe only what is visible and are cosmetic. General cosmetic guidance only. Consult a qualified dermatologist for persistent or concerning skin issues." } },
         { "@type": "Question", "name": "Who can use it?", "acceptedAnswer": { "@type": "Answer", "text": "Adults aged 18 and over." } },
@@ -180,7 +180,7 @@
       <dl class="facts">
         <div><dt>What it does</dt><dd>Face shape, feature analysis, style recommendations and an improvement plan</dd></div>
         <div><dt>Who it is for</dt><dd>Adults aged 18 and over</dd></div>
-        <div><dt>Price</dt><dd>Free for 1 analysis. Pro from ₹399 a month</dd></div>
+        <div><dt>Price</dt><dd>Free for 1 analysis. Full report ₹49, Coach ₹99 for 30 days</dd></div>
         <div><dt>Your photo</dt><dd>Private. Delete it or your account any time</dd></div>
         <div><dt>What it is not</dt><dd>Not a beauty rating and not medical advice</dd></div>
       </dl>
@@ -242,28 +242,28 @@
   <section id="pricing" class="band-muted" aria-labelledby="pricing-title">
     <div class="wrap section">
       <h2 id="pricing-title">Pricing</h2>
-      <p class="muted measure">Start free. Upgrade when you want the full report and a plan. Prices include GST.</p>
+      <p class="muted measure">Start free. Open the full report when you want it, or get Coach for a 30-day plan. Prices include GST.</p>
       <div class="grid3 plans">
         <div class="card plan">
           <h3>Free</h3>
           <p class="price">₹0</p>
           <p class="muted">Try one analysis.</p>
-          <ul class="ticks"><li>1 analysis</li><li>Basic score</li><li>Face shape</li><li>Top 3 strengths</li><li>2 hairstyle picks</li><li>2 glasses picks</li><li>2 grooming tips</li><li>Face exercises and an easy starter</li></ul>
+          <ul class="ticks"><li>1 analysis</li><li>Face shape, with how confident the match is</li><li>Your top strength</li><li>1 hairstyle, with the words to tell your barber</li><li>1 easy face exercise</li><li>The rest of the report is locked</li></ul>
           <a href="/analyze/" class="btn btn-outline">Start free</a>
         </div>
         <div class="card plan">
-          <h3>Starter</h3>
-          <p class="price">₹149<span>/7 days</span></p>
-          <p class="muted">One-time, for 7 days.</p>
-          <ul class="ticks"><li>7 analyses in 7 days (up to 3 a day)</li><li>Full facial analysis</li><li>Face shape, symmetry and proportions</li><li>Eyes, nose, lips and jaw analysis</li><li>Hairstyle recommendations</li><li>Grooming and beard recommendations</li><li>Glasses recommendations</li><li>Skincare routine for your skin type, with allergy and sensitive-skin safety</li><li>30-day plan with daily tasks, night check-ins and weekly reports</li><li>Report history</li><li>PDF report</li><li>Before and after comparison</li><li>Advanced progress tracking</li><li>Face exercises with a starter plan and progress graph</li></ul>
-          <a href="/checkout?plan=starter" class="btn btn-outline">Choose Starter</a>
+          <h3>Full report</h3>
+          <p class="price">₹49<span>/report</span></p>
+          <p class="muted">One-time. Costs less than most haircuts.</p>
+          <ul class="ticks"><li>All 5 hairstyles with barber instructions</li><li>Feature-by-feature analysis: eyes, nose, lips, jaw, symmetry and harmony</li><li>Beard and grooming recommendations</li><li>Glasses that suit your face</li><li>Skincare routine for your skin type, with allergy and sensitive-skin safety</li><li>7-day starter plan with daily tasks</li><li>PDF report and barber card</li><li>Or use it for one new full analysis</li></ul>
+          <a href="/checkout?plan=report" class="btn btn-outline">Get the full report</a>
         </div>
         <div class="card plan featured">
-          <h3>Pro</h3>
-          <p class="price">₹399<span>/month</span></p>
+          <h3>Coach</h3>
+          <p class="price">₹99<span>/30 days</span></p>
           <p class="muted">One-time, for 30 days.</p>
-          <ul class="ticks"><li>Up to 25 detailed analyses a month (up to 5 a day)</li><li>Full facial analysis</li><li>Face shape, symmetry and proportions</li><li>Eyes, nose, lips and jaw analysis</li><li>Hairstyle recommendations</li><li>Grooming and beard recommendations</li><li>Glasses recommendations</li><li>Skincare routine for your skin type, with allergy and sensitive-skin safety</li><li>30-day plan with daily tasks, night check-ins and weekly reports</li><li>Report history</li><li>PDF report</li><li>Before and after comparison</li><li>Advanced progress tracking</li><li>Face exercises with a starter plan and progress graph</li></ul>
-          <a href="/checkout?plan=pro" class="btn btn-primary">Choose Pro</a>
+          <ul class="ticks"><li>4 analyses in 30 days, each with the full report</li><li>Everything in the full report</li><li>30-day plan with daily tasks, night check-ins and weekly reports</li><li>Opens the reports you already have</li><li>Report history</li><li>Before and after comparison</li><li>Advanced progress tracking and report</li><li>Face exercises with a starter plan and progress graph</li></ul>
+          <a href="/checkout?plan=coach" class="btn btn-primary">Get Coach</a>
         </div>
       </div>
     </div>
@@ -275,7 +275,7 @@
       <details><summary><h3>What is Facerizer?</h3></summary><p>Facerizer is an AI grooming and style coach. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan.</p></details>
       <details><summary><h3>How does AI face shape detection work?</h3></summary><p>The photo is checked for quality, then facial landmarks are used to measure proportions such as forehead, mid-face, lower face and width. These measurements are used to classify your face shape (oval, round, square, rectangle, heart, diamond or triangle), and AI explains what suits it.</p></details>
       <details><summary><h3>Is Facerizer a beauty rating?</h3></summary><p>No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations.</p></details>
-      <details><summary><h3>Is it free?</h3></summary><p>Yes, you can run one free analysis. It includes your face shape, top strengths, and 2 hairstyle, 2 glasses and 2 grooming picks. Pro, with full reports and plans, starts at ₹399 a month. Prices include GST.</p></details>
+      <details><summary><h3>Is it free?</h3></summary><p>Yes, you can run one free analysis. It shows your face shape, your top strength and 1 hairstyle with the words to tell your barber. The full report costs ₹49 one time, and Coach, with a 30-day plan, costs ₹99 for 30 days. Prices include GST.</p></details>
       <details><summary><h3>What happens to my photo?</h3></summary><p>Your photo is stored privately and shown only to you. We never sell or share face photos, and we do not use them to train AI unless you choose to opt in. You can delete a photo or your whole account at any time.</p></details>
       <details><summary><h3>Can it tell me about my skin health?</h3></summary><p>No. Skin notes describe only what is visible and are cosmetic. General cosmetic guidance only. Consult a qualified dermatologist for persistent or concerning skin issues.</p></details>
       <details><summary><h3>Who can use it?</h3></summary><p>Adults aged 18 and over.</p></details>

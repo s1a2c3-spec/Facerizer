@@ -73,7 +73,7 @@
   }
 
   function renderAll() {
-    $("p-title").textContent = "Your 30-day plan";
+    $("p-title").textContent = plan.length === 1 ? "Your 7-day plan" : "Your 30-day plan";
     // the day you are on is shown in Today's Plan (Active Plan Day), so this line no longer counts calendar days
     $("p-sub").textContent = "A small plan for every day, plus the weekly goals from your report.";
     renderMonth();

@@ -211,7 +211,7 @@
   var SKIN_TYPES = ["normal", "dry", "oily", "combination", "unclear"];
   function hasSkin(r) { return !!(r.card && r.card.skin && SKIN_TYPES.indexOf(r.card.skin.type) >= 0); }
 
-  // last step of the page: put it into practice (30-day plan for paid users, a Pro line for free users)
+  // last step of the page: put it into practice (a plan for paid users, a full-report line for free users)
   function planRow(p, o) {
     if (o.planHref) {
       var nx = el("div", "fzr-nx"); nx.appendChild(el("span", "", T("recs.next_plan")));
