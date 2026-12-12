@@ -32,6 +32,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <script src="/script.js" defer></script>
 <script src="/hair.js" defer></script>
+<script src="/home.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -78,23 +79,20 @@
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Upload a photo", "text": "Take a clear, front-facing photo in natural light. We check its quality before anything else." },
         { "@type": "HowToStep", "position": 2, "name": "We read your visible features", "text": "Facial landmarks give measured proportions. AI then explains what they mean for your styling." },
-        { "@type": "HowToStep", "position": 3, "name": "Get your report", "text": "See your face shape, strengths and the areas where grooming or styling can help." },
-        { "@type": "HowToStep", "position": 4, "name": "Follow your plan", "text": "Get hairstyle, beard, glasses and skincare picks, plus a step-by-step improvement plan." }
+        { "@type": "HowToStep", "position": 3, "name": "Get your report and plan", "text": "See your face shape and strengths, plus hairstyle, beard, glasses and skincare picks and a step-by-step plan." }
       ]
     },
     {
       "@type": "FAQPage",
       "@id": "https://www.facerizer.com/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "What is Facerizer?", "acceptedAnswer": { "@type": "Answer", "text": "Facerizer is an AI grooming and style coach. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan." } },
+        { "@type": "Question", "name": "What is Facerizer?", "acceptedAnswer": { "@type": "Answer", "text": "Facerizer is an AI grooming and style coach for men. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan." } },
         { "@type": "Question", "name": "How does AI face shape detection work?", "acceptedAnswer": { "@type": "Answer", "text": "The photo is checked for quality, then facial landmarks are used to measure proportions such as forehead, mid-face, lower face and width. These measurements are used to classify your face shape (oval, round, square, rectangle, heart, diamond or triangle), and AI explains what suits it." } },
-        { "@type": "Question", "name": "Is Facerizer a beauty rating?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations." } },
         { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can run one free analysis. It shows your face shape, your top strength and 1 hairstyle with the words to tell your barber. The full report costs ₹49 one time, and Coach, with a 30-day plan, costs ₹99 for 30 days. Prices include GST." } },
         { "@type": "Question", "name": "What happens to my photo?", "acceptedAnswer": { "@type": "Answer", "text": "Your photo is stored privately and shown only to you. We never sell or share face photos, and we do not use them to train AI unless you choose to opt in. You can delete a photo or your whole account at any time." } },
+        { "@type": "Question", "name": "Is Facerizer a beauty rating?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations." } },
         { "@type": "Question", "name": "Can it tell me about my skin health?", "acceptedAnswer": { "@type": "Answer", "text": "No. Skin notes describe only what is visible and are cosmetic. General cosmetic guidance only. Consult a qualified dermatologist for persistent or concerning skin issues." } },
-        { "@type": "Question", "name": "Who can use it?", "acceptedAnswer": { "@type": "Answer", "text": "Adults aged 18 and over." } },
-        { "@type": "Question", "name": "Will I get the same result every time?", "acceptedAnswer": { "@type": "Answer", "text": "Measurements come from facial landmarks, so the same photo gives the same numbers. Lighting, camera angle and expression change the result, so use a clear, front-facing photo." } },
-        { "@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cancel your plan from your account. Refund details will be on the Refund Policy page." } }
+        { "@type": "Question", "name": "Who can use it?", "acceptedAnswer": { "@type": "Answer", "text": "Adults aged 18 and over." } }
       ]
     }
   ]
@@ -129,19 +127,19 @@
 
 <main id="main">
 
-  <section class="wrap section hero" aria-labelledby="hero-title">
-    <div>
-      <h1 id="hero-title">See what makes your face unique.</h1>
-      <p class="lead">AI-powered facial analysis that helps you understand your features, discover what suits you, and build a personalized appearance-improvement plan.</p>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">AI face analysis for men</p>
+      <h1 id="hero-title">Find the look that suits your face.</h1>
+      <p class="lead">Upload one photo. Get your face shape, the hairstyle to ask your barber for, and a simple plan to follow.</p>
       <div class="actions">
-        <a href="/analyze/" class="btn btn-primary btn-lg">Analyze my face</a>
-        <a href="/sample" class="btn btn-outline btn-lg">See an example report</a>
+        <a href="/analyze/" class="btn btn-primary btn-lg">Analyze my face, free</a>
       </div>
-      <p class="small">For adults 18 and over. Your photo stays private and you can delete it any time.</p>
+      <p class="small">Your first analysis is free. Your photo stays private and you can delete it any time. For adults 18 and over.</p>
     </div>
-    <div class="hero-art hero-combo">
-      <div class="face">
-        <svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a face outline with measurement guides for forehead, mid-face and lower face">
+    <!-- Hero media slot. When the Flow before/after clips are ready, put a <video> (muted, loop, playsinline, poster) inside .hero-media in place of the drawing. -->
+    <div class="hero-media" data-slot="hero-video">
+      <svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a face outline with measurement guides">
         <path d="M200 40 C 290 40 335 110 335 210 C 335 320 275 430 200 440 C 125 430 65 320 65 210 C 65 110 110 40 200 40 Z" fill="none" stroke="#eef4f5" stroke-width="2" opacity="0.9"/>
         <line class="draw" style="--len:440" x1="200" y1="20" x2="200" y2="460" stroke="#5FD3C0" stroke-width="1.5"/>
         <line class="draw" style="--len:320" x1="40" y1="130" x2="360" y2="130" stroke="#5FD3C0" stroke-width="1.5"/>
@@ -152,91 +150,71 @@
         <path d="M200 215 L 190 290 Q 200 300 212 290" fill="none" stroke="#eef4f5" stroke-width="2" opacity="0.7"/>
         <path d="M160 355 Q 200 372 240 355" fill="none" stroke="#eef4f5" stroke-width="2" opacity="0.8"/>
         <g fill="#5FD3C0"><circle cx="150" cy="200" r="4"/><circle cx="250" cy="200" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="200" cy="250" r="4"/><circle cx="200" cy="350" r="4"/><circle cx="65" cy="210" r="4"/><circle cx="335" cy="210" r="4"/></g>
-        <g fill="#eef4f5" font-size="13" font-family="system-ui, sans-serif"><text x="48" y="122">Forehead</text><text x="48" y="242">Mid-face</text><text x="48" y="342">Lower face</text></g>
       </svg>
-      </div>
-      <div class="mock" role="img" aria-label="Preview of an example Facerizer report">
-        <span class="mock-tag">Example</span>
-        <div class="mock-top">
-          <div class="mock-gauge">
-            <svg viewBox="0 0 90 90" aria-hidden="true"><circle class="mg-track" cx="45" cy="45" r="36" transform="rotate(135 45 45)" stroke-dasharray="169.6 226.2"/><circle class="mg-val" cx="45" cy="45" r="36" transform="rotate(135 45 45)" stroke-dasharray="139.1 226.2"/></svg>
-            <span class="num">82</span>
-          </div>
-          <div><strong>Oval face</strong><span class="s">87% confident</span></div>
-        </div>
-        <ul class="mock-rows">
-          <li class="with-art"><span class="mock-art" data-hair="layered"></span><div><b>Layered medium cut</b><span class="m">Everyday &middot; low upkeep</span><i>Tell your barber: "Medium layers, longer on top."</i></div></li>
-          <li><b>Rectangle frames</b><span class="m">Best match glasses shape</span></li>
-        </ul>
-      </div>
-      <p class="art-note">Illustration and example report with sample data.</p>
+      <span class="scan" aria-hidden="true"></span>
+      <div class="hero-chip"><b>Oval face</b><span>87% confident</span></div>
+      <span class="hero-note">Illustration with sample data</span>
     </div>
+  </section>
+
+  <section id="features" class="reel" aria-labelledby="reel-title">
+    <div class="wrap reel-head">
+      <div>
+        <h2 id="reel-title">What is inside your report</h2>
+        <p class="muted measure">A grooming and style coach, not a rating machine. We describe what is visible and suggest what may help.</p>
+      </div>
+      <div class="reel-nav">
+        <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous cards">&larr;</button>
+        <button type="button" class="reel-btn" data-dir="1" aria-label="Next cards">&rarr;</button>
+      </div>
+    </div>
+    <div class="rail" tabindex="0" role="region" aria-label="Example report cards, swipe sideways">
+      <article class="rc"><span class="rc-tag">Example</span><small>Face shape</small>
+        <div class="rc-gauge"><div class="mock-gauge"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="mg-track" cx="45" cy="45" r="36" transform="rotate(135 45 45)" stroke-dasharray="169.6 226.2"/><circle class="mg-val" cx="45" cy="45" r="36" transform="rotate(135 45 45)" stroke-dasharray="147.6 226.2"/></svg><span class="num">87%</span></div><div><b>Oval face</b><span class="d">With how confident the match is.</span></div></div>
+        <p class="d">Your face shape sets the base for every hairstyle, beard and glasses pick below.</p></article>
+      <article class="rc"><span class="rc-tag">Example</span><small>Your strength</small>
+        <b>Defined jawline</b><p class="d">Gives your face structure. Keep the sides clean so it shows.</p>
+        <div class="pv-tags"><span>Visible feature</span><span>Described, not scored</span></div></article>
+      <article class="rc"><span class="rc-tag">Example</span><small>Hairstyle</small>
+        <span class="rc-art" data-hair="quiff"></span><b>Textured quiff</b>
+        <p class="d">Adds height on top and keeps the sides neat.</p>
+        <i>Tell your barber: "Short taper on the sides, 3 to 4 inches on top."</i>
+        <div class="pv-tags"><span>Everyday</span><span>Upkeep: low</span></div></article>
+      <article class="rc"><span class="rc-tag">Example</span><small>Beard and grooming</small>
+        <b>Short boxed beard</b><p class="d">Keep it short and trim a clean line along the cheeks and neck.</p>
+        <div class="pv-tags"><span>Upkeep: medium</span></div></article>
+      <article class="rc"><span class="rc-tag">Example</span><small>Glasses</small>
+        <b>Rectangle frames</b><p class="d">Add definition without hiding your features. Pick a frame about as wide as your cheekbones.</p>
+        <div class="pv-tags"><span>Best match</span></div></article>
+      <article class="rc"><span class="rc-tag">Example</span><small>Plan &middot; Week 1</small>
+        <b>Grooming</b><ul class="pv-tasks"><li>Trim your facial hair along the jaw line</li><li>Clean up stray brow hairs</li><li>Book the recommended haircut</li></ul></article>
+    </div>
+    <div class="wrap reel-foot">
+      <p class="small">Example cards with sample data. Not your result. Beard, skin and exercise notes are general cosmetic guidance, not medical advice.</p>
+      <a href="/sample" class="reel-link">See a full example report</a>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="wrap section" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Upload a photo</h3><p>Take a clear, front-facing photo in natural light. We check its quality before anything else.</p></li>
+      <li><span class="step-n">2</span><h3>We read your visible features</h3><p>Facial landmarks give measured proportions. AI then explains what they mean for your styling.</p></li>
+      <li><span class="step-n">3</span><h3>Get your report and plan</h3><p>See your face shape and strengths, then hairstyle, beard, glasses and skincare picks with a step-by-step plan.</p></li>
+    </ol>
   </section>
 
   <section class="band" aria-labelledby="what-title">
     <div class="wrap section-sm">
       <h2 id="what-title">What is Facerizer?</h2>
-      <p class="lead">Facerizer is an AI grooming and style coach. You upload a clear photo, and it detects your face shape, describes your visible facial features, and recommends hairstyles, beard styles, glasses and general skincare habits, with a step-by-step improvement plan.</p>
+      <p class="lead">Facerizer is an AI grooming and style coach for men. You upload a clear photo, and it detects your face shape, describes your visible facial features, and recommends hairstyles, beard styles, glasses and general skincare habits, with a step-by-step improvement plan.</p>
       <dl class="facts">
-        <div><dt>What it does</dt><dd>Face shape, feature analysis, style recommendations and an improvement plan</dd></div>
         <div><dt>Who it is for</dt><dd>Adults aged 18 and over</dd></div>
         <div><dt>Price</dt><dd>Free for 1 analysis. Full report ₹49, Coach ₹99 for 30 days</dd></div>
         <div><dt>Your photo</dt><dd>Private. Delete it or your account any time</dd></div>
         <div><dt>What it is not</dt><dd>Not a beauty rating and not medical advice</dd></div>
       </dl>
     </div>
-  </section>
-
-  <section id="how-it-works" class="band-muted" aria-labelledby="how-title">
-    <div class="wrap section">
-      <h2 id="how-title">How it works</h2>
-      <ol class="steps">
-        <li><span class="step-n">Step 1</span><h3>Upload a photo</h3><p>Take a clear, front-facing photo in natural light. We check its quality before anything else.</p></li>
-        <li><span class="step-n">Step 2</span><h3>We read your visible features</h3><p>Facial landmarks give measured proportions. AI then explains what they mean for your styling.</p></li>
-        <li><span class="step-n">Step 3</span><h3>Get your report</h3><p>See your face shape, strengths and the areas where grooming or styling can help.</p></li>
-        <li><span class="step-n">Step 4</span><h3>Follow your plan</h3><p>Get hairstyle, beard, glasses and skincare picks, plus a step-by-step improvement plan.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band-muted" aria-labelledby="preview-title">
-    <div class="wrap section">
-      <div class="preview">
-        <div>
-          <h2 id="preview-title">See what you get before you sign up</h2>
-          <p class="lead">Every report has your face shape, your strengths, hairstyle ideas with the words to tell your barber, glasses that suit you, and a 30-day plan you can tick off.</p>
-          <div class="actions">
-            <a href="/sample" class="btn btn-primary btn-lg">See an example report</a>
-          </div>
-          <p class="small">Example with sample data. No photo needed.</p>
-        </div>
-        <div class="pv-cards">
-          <div class="pv-card"><span class="pv-art" data-hair="layered"></span><small>Hairstyle</small><b>Layered medium cut</b><span class="d">Layers use your natural wave and keep volume off the sides, which suits an oval face.</span><i>Tell your barber: "Medium layers, a little longer on top, light taper at the sides."</i><div class="pv-tags"><span>Everyday</span><span>Upkeep: low</span><span>Styling: easy</span></div></div>
-          <div class="pv-card"><small>Glasses</small><b>Rectangle frames</b><span class="d">Add definition without hiding your features. Pick a frame about as wide as your cheekbones.</span><div class="pv-tags"><span>Best match</span></div></div>
-          <div class="pv-card"><small>30-day plan &middot; Week 1</small><b>Grooming</b><ul class="pv-tasks"><li>Trim your facial hair along the jaw line</li><li>Clean up stray brow hairs</li><li>Book the recommended haircut</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="wrap section" aria-labelledby="features-title">
-    <h2 id="features-title">What you get</h2>
-    <p class="muted measure">A grooming and style coach, not a rating machine. We describe what is visible and suggest what may help.</p>
-    <ul class="grid3">
-      <li class="card"><h3>Facial feature analysis</h3><p>Eyes, brows, nose, lips, jawline, chin and cheekbones, described in plain language.</p></li>
-      <li class="card"><h3>Facial harmony</h3><p>How your features relate to each other and to your overall face.</p></li>
-      <li class="card"><h3>Symmetry</h3><p>An approximate indicator, shown as an estimate and not a scientific measurement.</p></li>
-      <li class="card"><h3>Face shape detection</h3><p>Oval, round, square, heart and more, with a confidence level.</p></li>
-      <li class="card"><h3>Skin appearance</h3><p>General notes on visible evenness and texture, plus a simple skincare routine. Never a medical diagnosis.</p></li>
-      <li class="card"><h3>Hairstyle picks</h3><p>Five styles that suit your face shape, with upkeep and styling effort.</p></li>
-      <li class="card"><h3>Beard and grooming</h3><p>Facial-hair and brow options that work with your jaw and chin.</p></li>
-      <li class="card"><h3>Glasses matches</h3><p>Frame shapes that complement you, plus styles worth trying.</p></li>
-      <li class="card"><h3>Improvement plan</h3><p>A week-by-week plan built from your own analysis.</p></li>
-      <li class="card"><h3>Face exercises</h3><p>Gentle face and neck exercises with step-by-step instructions in English, Hinglish and Hindi, plus an easy starter in every report. A wellness habit, with no guaranteed results. <a href="/exercises">See the exercises</a></p></li>
-      <li class="card"><h3>Progress tracking</h3><p>Advanced progress tracking and before/after comparison to see how your styling changes over time.</p></li>
-      <li class="card"><h3>Report history</h3><p>Every analysis is saved, so you can look back at your past reports.</p></li>
-      <li class="card"><h3>PDF report</h3><p>Download your full report as a PDF to keep or share.</p></li>
-    </ul>
   </section>
 
   <section id="pricing" class="band-muted" aria-labelledby="pricing-title">
@@ -266,29 +244,28 @@
           <a href="/checkout?plan=coach" class="btn btn-primary">Get Coach</a>
         </div>
       </div>
+      <p class="more-links">Want to read first? <a href="/exercises">Face exercises</a> &middot; <a href="/face-shapes">Face shapes</a> &middot; <a href="/blog">Journal</a></p>
     </div>
   </section>
 
   <section id="faq" class="wrap section" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions</h2>
     <div class="faq">
-      <details><summary><h3>What is Facerizer?</h3></summary><p>Facerizer is an AI grooming and style coach. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan.</p></details>
+      <details><summary><h3>What is Facerizer?</h3></summary><p>Facerizer is an AI grooming and style coach for men. It analyzes a photo of your face to find your face shape and visible features, then suggests hairstyles, beard styles, glasses and a personalized improvement plan.</p></details>
       <details><summary><h3>How does AI face shape detection work?</h3></summary><p>The photo is checked for quality, then facial landmarks are used to measure proportions such as forehead, mid-face, lower face and width. These measurements are used to classify your face shape (oval, round, square, rectangle, heart, diamond or triangle), and AI explains what suits it.</p></details>
-      <details><summary><h3>Is Facerizer a beauty rating?</h3></summary><p>No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations.</p></details>
       <details><summary><h3>Is it free?</h3></summary><p>Yes, you can run one free analysis. It shows your face shape, your top strength and 1 hairstyle with the words to tell your barber. The full report costs ₹49 one time, and Coach, with a 30-day plan, costs ₹99 for 30 days. Prices include GST.</p></details>
       <details><summary><h3>What happens to my photo?</h3></summary><p>Your photo is stored privately and shown only to you. We never sell or share face photos, and we do not use them to train AI unless you choose to opt in. You can delete a photo or your whole account at any time.</p></details>
+      <details><summary><h3>Is Facerizer a beauty rating?</h3></summary><p>No. The AI Appearance Analysis Score reflects visible facial characteristics in one photo. It is a subjective estimate, not a measure of your worth or attractiveness. You can hide scores and see only recommendations.</p></details>
       <details><summary><h3>Can it tell me about my skin health?</h3></summary><p>No. Skin notes describe only what is visible and are cosmetic. General cosmetic guidance only. Consult a qualified dermatologist for persistent or concerning skin issues.</p></details>
       <details><summary><h3>Who can use it?</h3></summary><p>Adults aged 18 and over.</p></details>
-      <details><summary><h3>Will I get the same result every time?</h3></summary><p>Measurements come from facial landmarks, so the same photo gives the same numbers. Lighting, camera angle and expression change the result, so use a clear, front-facing photo.</p></details>
-      <details><summary><h3>Can I cancel anytime?</h3></summary><p>Yes. You can cancel your plan from your account. Refund details will be on the Refund Policy page.</p></details>
     </div>
   </section>
 
   <section class="wrap cta-wrap" aria-labelledby="cta-title">
     <div class="cta">
-      <h2 id="cta-title">Understand your features. Improve your look.</h2>
+      <h2 id="cta-title">Ready to see your face shape?</h2>
       <p>Your first analysis is free.</p>
-      <a href="/analyze/" class="btn btn-primary btn-lg">Analyze my face</a>
+      <a href="/analyze/" class="btn btn-primary btn-lg">Analyze my face, free</a>
     </div>
   </section>
 
