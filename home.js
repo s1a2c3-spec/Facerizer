@@ -22,3 +22,68 @@
   window.addEventListener("resize", sync);
   sync();
 })();
+
+// Landing hero: plays the looping video and drives the scan overlay from the video's own clock,
+// so the beam always sits on the edge where "before" turns into "after".
+// Without JS, with reduced motion, data saver, or if playback is blocked, the poster and the finished overlay stay.
+(function () {
+  var media = document.querySelector(".hero-media");
+  var video = media && media.querySelector("video");
+  if (!video) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var conn = navigator.connection || {};
+  if (reduce || conn.saveData) return;
+
+  var rect = document.getElementById("hm-revr");
+  // Timeline (seconds) of hero.mp4: wipe/beam 1.2 to 3.2, lines 3.0, chip 3.9, fade out 6.0, loop 6.8
+  var T = { wipe0: 1.2, wipe1: 3.2, meas: 3.0, done: 3.4, chip: 3.9, out: 6.0 };
+  var last = -1, raf = 0, live = false;
+
+  function setClass(name, on) { if (media.classList.contains(name) !== on) media.classList.toggle(name, on); }
+  function tick(t) {
+    var p = Math.min(1, Math.max(0, (t - T.wipe0) / (T.wipe1 - T.wipe0)));
+    media.style.setProperty("--p", p.toFixed(4));
+    if (rect) rect.setAttribute("height", (p * 720).toFixed(1));
+    setClass("ph-scan", t >= T.wipe0 && t < T.wipe1);
+    setClass("m-on", t >= T.meas && t < T.out);
+    setClass("d-on", t >= T.done);
+    setClass("c-on", t >= T.chip && t < T.out);
+    setClass("o-out", t >= T.out);
+    last = t;
+  }
+  var handle = null;
+  function schedule() {
+    if (handle !== null) { if (video.cancelVideoFrameCallback && handle.v) video.cancelVideoFrameCallback(handle.id); else cancelAnimationFrame(handle.id); }
+    handle = video.requestVideoFrameCallback
+      ? { v: true, id: video.requestVideoFrameCallback(frame) }
+      : { v: false, id: requestAnimationFrame(frame) };
+  }
+  function frame() {
+    handle = null;
+    if (!live) return;
+    tick(video.currentTime);
+    schedule();
+  }
+  function start() {
+    var pr = video.play();
+    if (!pr || !pr.then) return;
+    pr.then(function () {
+      if (live) return;
+      live = true;
+      media.classList.add("live");
+      tick(video.currentTime);
+      schedule();
+    }).catch(function () { /* autoplay blocked: keep the poster */ });
+  }
+  // Only run while visible, to save battery
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { if (video.paused) { video.play().then(function () { if (live) schedule(); }).catch(function () {}); } }
+        else if (!video.paused) video.pause();
+      });
+    }, { threshold: 0.15 }).observe(media);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) video.pause(); else if (live) video.play().then(schedule).catch(function () {}); });
+  start();
+})();
