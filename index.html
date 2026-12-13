@@ -29,7 +29,8 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/legal.css">
 <link rel="stylesheet" href="/home.css">
-<link rel="preload" as="image" href="/hero-poster.jpg">
+<link rel="preload" as="image" href="/hero-poster.jpg" media="(max-width: 1099px)">
+<link rel="preload" as="image" href="/hero-wide-poster.jpg" media="(min-width: 1100px)">
 <script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <script src="/script.js" defer></script>
 <script src="/hair.js" defer></script>
@@ -128,8 +129,8 @@
 
 <main id="main">
 
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
+  <section class="hf" aria-labelledby="hero-title">
+    <div class="hf-copy"><div class="wrap"><div class="hf-copy-in">
       <p class="eyebrow">AI face analysis for men</p>
       <h1 id="hero-title">Find the look that suits your face.</h1>
       <p class="lead">Upload one photo. Get your face shape, the hairstyle to ask your barber for, and a simple plan to follow.</p>
@@ -137,13 +138,16 @@
         <a href="/analyze/" class="btn btn-primary btn-lg">Analyze my face, free</a>
       </div>
       <p class="small">Your first analysis is free. Your photo stays private and you can delete it any time. For adults 18 and over.</p>
-    </div>
-    <!-- Hero media: looping video (hero.mp4, 576x720, wipe from Before to After synced with the scan beam in home.js) with a code-drawn scan overlay.
-         Without JS, with reduced motion or data saver: the poster shows with the finished overlay. -->
-    <div class="hero-media" role="img" aria-label="A man's face being scanned and analyzed, with his grooming improving from before to after">
-      <video muted loop playsinline preload="auto" poster="/hero-poster.jpg" aria-hidden="true"><source src="/hero.mp4" type="video/mp4"><source src="/hero.webm" type="video/webm"></video>
+    </div></div></div>
+    <!-- Hero media: full-width looping video (hero-wide.* on desktop, hero.* on phones; chosen in home.js).
+         The wipe from Before to After is baked into the video and the scan beam follows it from the video's clock.
+         Without JS, with reduced motion or data saver: the poster (CSS background) and the finished overlay stay. -->
+    <div class="hero-media" id="hero-media">
+      <video class="hf-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="hm-shade" aria-hidden="true"></div>
-      <div class="hm-grid" aria-hidden="true"></div>
+      <span class="hm-beam" aria-hidden="true"></span>
+      <div class="hf-frame" role="img" aria-label="A man's face being analyzed, with his grooming improving from before to after">
+        <div class="hm-grid" aria-hidden="true"></div>
       <svg class="hm-svg" viewBox="0 0 576 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><clipPath id="hm-rev"><rect id="hm-revr" x="0" y="0" width="576" height="720"/></clipPath></defs>
         <g class="hm-reveal" clip-path="url(#hm-rev)">
@@ -154,11 +158,11 @@
         <g class="hm-meas"><path class="ml" pathLength="1" d="M163.7 195.3v18"/><path class="ml" pathLength="1" d="M163.7 204.3H422.2"/><path class="ml" pathLength="1" d="M416.2 195.3v18"/><path class="ml" pathLength="1" d="M142.1 312.6v18"/><path class="ml" pathLength="1" d="M142.1 321.6H444.4"/><path class="ml" pathLength="1" d="M438.4 312.6v18"/><path class="ml" pathLength="1" d="M157 412.9v18"/><path class="ml" pathLength="1" d="M157 421.9H430.3"/><path class="ml" pathLength="1" d="M424.3 412.9v18"/></g>
       </svg>
       <div class="hm-labs" aria-hidden="true"><span class="lab" style="left:73.99%;top:28.38%"><span class="l-l">Forehead</span><span class="l-s">Brow</span></span><span class="lab" style="left:77.85%;top:44.67%"><span class="l-l">Cheeks</span><span class="l-s">Cheek</span></span><span class="lab" style="left:75.40%;top:58.60%"><span class="l-l">Jaw</span><span class="l-s">Jaw</span></span></div>
-      <span class="hm-ruler" aria-hidden="true"></span>
-      <span class="hm-c hm-c1" aria-hidden="true"></span><span class="hm-c hm-c2" aria-hidden="true"></span><span class="hm-c hm-c3" aria-hidden="true"></span><span class="hm-c hm-c4" aria-hidden="true"></span>
-      <span class="hm-beam" aria-hidden="true"></span>
-      <p class="hm-hud" aria-hidden="true"><span class="h-scan"><i></i>Scanning</span><span class="h-done">Analysis complete</span></p>
-      <div class="hero-chip" aria-hidden="true"><span>Face shape</span><b>Oval face</b></div>
+        <span class="hm-ruler" aria-hidden="true"></span>
+        <span class="hm-c hm-c1" aria-hidden="true"></span><span class="hm-c hm-c2" aria-hidden="true"></span><span class="hm-c hm-c3" aria-hidden="true"></span><span class="hm-c hm-c4" aria-hidden="true"></span>
+        <p class="hm-hud" aria-hidden="true">Analysis complete</p>
+        <div class="hero-chip" aria-hidden="true"><span>Face shape</span><b>Oval face</b></div>
+      </div>
     </div>
   </section>
 
