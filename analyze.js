@@ -24,6 +24,7 @@ let detector = null;
 let sb = null;
 let uid = null;
 let previewUrl = null;
+let scan = null;                // scan overlay on the preview (scan.js)
 let guestMode = false;        // true: visitor without an account (needs Vercel env GUEST_MODE=on)
 const T = (key, fallback) => (window.FZ_I18N ? window.FZ_I18N.t(key) : fallback);
 window.facerizerPhoto = null; // { blob, width, height } after all checks pass
@@ -155,6 +156,14 @@ async function getLandmarker() {
   return landmarker;
 }
 
+// Face points for the photo, found on this device. Used for the scan look and for the measurements below.
+function detectLandmarks(canvas) {
+  return getLandmarker().then((l) => {
+    const out = l.detect(canvas);
+    return (out.faceLandmarks && out.faceLandmarks[0]) || null;
+  }).catch((e) => { console.error("landmarks", e); return null; });
+}
+
 // Turns 468 landmarks into a few ratios. Same photo gives the same numbers.
 function measureFace(lm, W, H) {
   const P = (i) => ({ x: lm[i].x * W, y: lm[i].y * H });
@@ -219,6 +228,27 @@ async function analyzeNow(btn) {
       uid = a.data.user.id;
     }
   } else if (!uid) return say("Please log in and try again.", "error");
+  // From here the page shows the scan on the photo. If anything fails, runAnalysis returns false and the form comes back.
+  $("an-form").hidden = true;
+  btn.hidden = true;
+  try { $("scanbox").scrollIntoView({ block: "center", behavior: "auto" }); } catch (e) {}
+  if (scan) {
+    scan.analyze();
+    Promise.resolve(photo.lm).then((l) => { if (scan && l) scan.setLandmarks(l); });
+  }
+  let ok = false;
+  try { ok = await runAnalysis(btn, photo); }
+  finally {
+    if (!ok) {
+      if (scan) scan.stop();
+      $("an-form").hidden = false;
+      btn.hidden = false;
+      btn.disabled = false;
+    }
+  }
+}
+
+async function runAnalysis(btn, photo) {
   btn.disabled = true;
   const steps = ["Preparing your photo...", "Mapping visible facial features...", "Analyzing proportions...", "Generating personalized recommendations...", "Building your improvement plan..."];
   let i = 0;
@@ -246,9 +276,8 @@ async function analyzeNow(btn) {
   // 2. Measure the face on this device
   let metrics = null, points = null;
   try {
-    const lmk = await getLandmarker();
-    const out = lmk.detect(photo.canvas);
-    if (out.faceLandmarks && out.faceLandmarks[0]) { metrics = measureFace(out.faceLandmarks[0], photo.width, photo.height); try { points = cardPoints(out.faceLandmarks[0]); } catch (e) {} }
+    const lmk = await (photo.lm || detectLandmarks(photo.canvas));
+    if (lmk) { metrics = measureFace(lmk, photo.width, photo.height); try { points = cardPoints(lmk); } catch (e) {} }
   } catch (e) { console.error("landmarks", e); }
 
   // 3. Ask the server to run the analysis
@@ -272,8 +301,9 @@ async function analyzeNow(btn) {
   if (r.ok && j.ok) {
     try { (window.fzTrack || function (n, p) { (window.fzQ = window.fzQ || []).push([n, p]); })("analysis_complete"); } catch (e) {}
     say("Done. Opening your report...", "ok");
+    if (scan) { scan.done(); await new Promise((res) => setTimeout(res, 1000)); }
     window.location.href = "/report?id=" + encodeURIComponent(j.id);
-    return;
+    return true;
   }
   btn.disabled = false;
   try { (window.fzTrack || function (n, p) { (window.fzQ = window.fzQ || []).push([n, p]); })(r.status === 403 && j.error === "limit" ? "limit_hit" : r.status === 429 && j.error === "busy" ? "limit_hit" : "analysis_error", { reason: j.error === "busy" ? "busy" : j.guest ? "guest" : "limit" }); } catch (e) {}
@@ -378,7 +408,6 @@ async function handleFile(file) {
   }
 
   setBusy(true);
-  say("Checking your photo...");
 
   let bmp;
   try { bmp = await decode(file); }
@@ -396,8 +425,17 @@ async function handleFile(file) {
   const prevBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.8));
   previewUrl = URL.createObjectURL(prevBlob);
   const pv = $("preview");
+  const box = $("scanbox");
   pv.src = previewUrl;
-  pv.style.display = "block";
+  box.style.setProperty("--ar", (canvas.width / canvas.height).toFixed(4));
+  box.style.display = "block";
+  box.setAttribute("aria-busy", "true");
+  try { box.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {}
+  if (window.FZScan) {
+    if (!scan) scan = window.FZScan.attach(box);
+    scan.setLandmarks(null);
+    scan.check();
+  }
 
   const items = [];
   let allOk = true;
@@ -465,7 +503,10 @@ async function handleFile(file) {
     }
   }
 
-  renderChecks(items);
+  // The checks run quietly. The list appears only for the things that need a change.
+  if (scan) scan.stop();
+  box.removeAttribute("aria-busy");
+  renderChecks(items.filter((it) => it.state === "fail"));
   setBusy(false);
 
   if (!allOk) {
@@ -474,8 +515,7 @@ async function handleFile(file) {
 
   // 5. Final compressed copy, kept in memory for the next modules
   const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.85));
-  window.facerizerPhoto = { blob, width: canvas.width, height: canvas.height, canvas };
-  say("Great photo. It passed all checks.", "ok");
+  window.facerizerPhoto = { blob, width: canvas.width, height: canvas.height, canvas, lm: detectLandmarks(canvas) };
   const res = $("result");
   const b = document.createElement("button");
   b.type = "button";
