@@ -104,3 +104,64 @@
   started = true;
   load();
 })();
+
+// Live numbers under the hero. They come from one database function (site_stats) that returns only overall totals.
+// If anything is missing or fails, the strip simply stays hidden; nothing is ever filled in by guesswork.
+(function () {
+  var box = document.getElementById("stats");
+  var cfg = window.FACERIZER;
+  if (!box || !cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY || /YOUR_/.test(cfg.SUPABASE_URL)) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var shown = { analyses: 0, users: 0 }, shownOnce = false, timer = null, inView = true;
+  var fmt = function (n) { try { return Math.round(n).toLocaleString("en-IN"); } catch (e) { return String(Math.round(n)); } };
+  var el = function (k) { return box.querySelector('strong[data-k="' + k + '"]'); };
+
+  function tween(k, to) {
+    var node = el(k), from = shown[k] || 0;
+    if (reduce || !shownOnce && from === 0 && to === 0) { node.textContent = fmt(to); shown[k] = to; return; }
+    var t0 = performance.now(), dur = shownOnce ? 700 : 1400;
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else shown[k] = to;
+    })(t0);
+  }
+  function apply(d) {
+    var a = Number(d && d.analyses), u = Number(d && d.users);
+    if (!isFinite(a) || !isFinite(u) || a <= 0 || u <= 0) return false;
+    var shape = d.top_shape && /^(Oval|Round|Square|Oblong|Heart|Diamond|Triangle)$/.test(d.top_shape) ? d.top_shape : "";
+    var wrap = box.querySelector('[data-k-wrap="top_shape"]');
+    if (shape) { el("top_shape").textContent = shape; wrap.hidden = false; } else { wrap.hidden = true; }
+    box.hidden = false;
+    tween("analyses", a); tween("users", u);
+    shownOnce = true;
+    return true;
+  }
+  function load() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem("fz_stats") || "null");
+      if (c && Date.now() - c.t < 60000 && !shownOnce) { apply(c.d); schedule(); return; }
+    } catch (e) {}
+    fetch(cfg.SUPABASE_URL + "/rest/v1/rpc/site_stats", {
+      method: "POST",
+      headers: { "apikey": cfg.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (apply(d)) { try { sessionStorage.setItem("fz_stats", JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+      })
+      .catch(function () { /* stay hidden or keep the last numbers */ })
+      .then(schedule);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!document.hidden && inView) timer = setTimeout(load, 60000);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { inView = e.isIntersecting; if (inView && shownOnce) schedule(); });
+    }, { threshold: 0 }).observe(box);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && shownOnce) load(); });
+  load();
+})();

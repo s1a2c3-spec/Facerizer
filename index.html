@@ -34,6 +34,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <script src="/script.js" defer></script>
 <script src="/hair.js" defer></script>
+<script src="/config.js"></script>
 <script src="/home.js" defer></script>
 
 <script type="application/ld+json">
@@ -163,6 +164,17 @@
         <p class="hm-hud" aria-hidden="true">Analysis complete</p>
         <div class="hero-chip" aria-hidden="true"><span>Face shape</span><b>Oval face</b></div>
       </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Facerizer in numbers" hidden>
+    <div class="wrap">
+      <p class="stats-live"><i aria-hidden="true"></i>Live</p>
+      <ul class="stats-row">
+        <li><strong data-k="analyses">&nbsp;</strong><span>Analyses completed</span></li>
+        <li><strong data-k="users">&nbsp;</strong><span>Users</span></li>
+        <li data-k-wrap="top_shape" hidden><strong data-k="top_shape">&nbsp;</strong><span>Most common face shape</span></li>
+      </ul>
     </div>
   </section>
 
