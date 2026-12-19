@@ -21,6 +21,7 @@
  "Widest at the forehead and cheekbones, narrowing to the chin.": "Maathe aur cheekbones par sabse chauda, aur chin ki taraf patla.",
  "Widest at the cheekbones, with a narrower forehead and jaw.": "Cheekbones par sabse chauda, maatha aur jaw patle.",
  "A jaw wider than the forehead, with a fuller lower face.": "Jaw maathe se chauda, aur chehre ka neeche ka hissa bhara hua.",
+ "See haircuts <span aria-hidden=\"true\">→</span>": "Haircut dekhein <span aria-hidden=\"true\">→</span>",
  "Quick comparison": "Ek nazar mein tulna",
  "Widest point": "Sabse chauda hissa",
  "Main styling idea": "Styling ka mukhya idea",
@@ -57,7 +58,7 @@
  "Your bone structure does not change much in adulthood, but hairstyles, weight, facial hair and the angle of a photo can change how your face looks.": "Badi umar mein haddiyon ki banaavat zyada nahi badalti, lekin hairstyle, wazan, facial hair aur photo ka angle chehre ke dikhne ko badal sakte hain.",
  "General style and grooming ideas. Personal taste matters most, and none of this is a rule. Not medical advice.": "Ye general style aur grooming ke idea hain. Personal pasand sabse zaroori hai, aur inmein se koi bhi niyam nahi hai. Ye medical salah nahi hai."
 };
-  var SEL = "main h1, main h2, main > p, main ol li, main .shape-card small, main thead th, main tbody td, main .cta-box p, main .cta-row a, main summary h3, main details p, .legal-foot > p";
+  var SEL = "main h1, main h2, main > p, main ol li, main .shape-card small, main .fs-more, main thead th, main tbody td, main .cta-box p, main .cta-row a, main summary h3, main details p, .legal-foot > p";
   var box = document.getElementById("fs-lang");
   function cur() { return window.FZ_I18N ? window.FZ_I18N.lang : "en"; }
   function apply() {

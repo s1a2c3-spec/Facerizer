@@ -1,0 +1,56 @@
+/* Face shape photos with a line that draws itself on the face. Used on /face-shapes and on the landing page. */
+.fs-fig { position: relative; margin: 0; overflow: hidden; border-radius: 0.9rem; aspect-ratio: 4 / 5; background: #e6e9e9; }
+.fs-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fs-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fs-line { fill: none; stroke: #5fd3c0; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 2px rgba(4, 38, 34, 0.95)); }
+.fs-gd { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 2; stroke-dasharray: 6 5; filter: drop-shadow(0 0 1.5px rgba(4, 38, 34, 0.8)); }
+
+/* ---- Face shapes page: two photos per shape ---- */
+.shape-grid.fs-grid { grid-template-columns: 1fr; gap: 1rem; }
+.fs-card { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); color: var(--fg); }
+.fs-card:hover { border-color: var(--primary); }
+.fs-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (min-width: 720px) { .fs-card { grid-template-columns: minmax(0, 25rem) 1fr; gap: 1.75rem; padding: 1.1rem; } }
+.fs-info h3 { margin: 0 0 0.35rem; font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; }
+.fs-info h3 a { color: var(--fg); text-decoration: none; }
+.fs-info small { display: block; font-size: 1rem; line-height: 1.6; color: var(--muted-fg); }
+.fs-more { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 3rem; margin-top: 0.4rem; font-weight: 600; font-size: 0.95rem; color: var(--primary); text-underline-offset: 0.25em; }
+
+/* The line draws itself when the card scrolls into view (only when JS is on; otherwise the finished line shows). */
+.fs-js .fs-card .fs-line { stroke-dashoffset: 1; opacity: 0; }
+.fs-js .fs-card .fs-gd { opacity: 0; }
+.fs-js .fs-card.is-in .fs-line { animation: fs-draw 1.7s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards; }
+.fs-js .fs-card.is-in .fs-fig + .fs-fig .fs-line { animation-delay: 0.45s; }
+.fs-js .fs-card.is-in .fs-gd { animation: fs-fade 0.9s ease-out 1.5s forwards; }
+@keyframes fs-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fs-fade { to { opacity: 1; } }
+
+/* ---- Landing page: one photo per shape, moving right to left ---- */
+.fsm { padding: 3.5rem 0 3rem; overflow: hidden; }
+.fsm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.fsm-pause { flex-shrink: 0; min-height: 3rem; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font: 600 0.95rem var(--sans); cursor: pointer; }
+.fsm-pause:hover { background: var(--bg); }
+.fsm-view { margin-top: 2rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.fsm-track { --w: clamp(9.5rem, 44vw, 14.5rem); display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: fsm-run 55s linear infinite; will-change: transform; }
+@keyframes fsm-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.fsm-item { flex: 0 0 var(--w); margin-right: 1rem; }
+.fsm-item a { display: block; color: var(--fg); text-decoration: none; }
+.fsm-name { display: block; margin-top: 0.7rem; font: 600 1.1rem var(--serif); text-align: center; }
+.fsm-item a:hover .fsm-name, .fsm-item a:focus-visible .fsm-name { color: var(--primary); }
+.fsm-view:hover .fsm-track, .fsm-view:focus-within .fsm-track, .fsm.is-paused .fsm-track { animation-play-state: paused; }
+.fsm-foot { margin-top: 1.25rem; text-align: center; }
+.fsm-foot a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; font-size: 0.95rem; color: var(--primary); text-underline-offset: 0.25em; }
+/* Each card redraws its line again and again, one after the other */
+.fsm-item .fs-line { animation: fs-loop 8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.9s); }
+.fsm-item .fs-gd { animation: fs-gloop 8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.9s); }
+.fsm.is-paused .fs-line, .fsm.is-paused .fs-gd { animation-play-state: paused; }
+@keyframes fs-loop { 0% { stroke-dashoffset: 1; opacity: 1; } 28% { stroke-dashoffset: 0; opacity: 1; } 82% { stroke-dashoffset: 0; opacity: 1; } 94% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes fs-gloop { 0%, 26% { opacity: 0; } 40% { opacity: 1; } 82% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fsm-track { animation: none; }
+  .fsm-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding: 0 1.25rem; }
+  .fsm-dup, .fsm-pause { display: none; }
+  .fsm-item .fs-line, .fsm-item .fs-gd { animation: none; }
+  .fs-js .fs-card .fs-line, .fs-js .fs-card .fs-gd { opacity: 1; stroke-dashoffset: 0; }
+  .fs-js .fs-card.is-in .fs-line, .fs-js .fs-card.is-in .fs-gd { animation: none; }
+}
