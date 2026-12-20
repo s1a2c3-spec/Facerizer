@@ -4,16 +4,16 @@ const crypto = require("crypto");
 // Prices in the smallest unit: paise for INR (x 100) and cents for USD (x 100).
 // The server decides the price, never the browser. India pays INR; everyone else pays USD.
 // Two products:
-//   report = one full report credit (Rs 49 / $2), one time. It opens one report, or pays for one new full analysis.
-//   coach  = a 30-day pass (Rs 99 / $5). No auto-renew: the person buys it again when they want more.
+//   report = one full report credit (Rs 49 / $1), one time. It opens one report, or pays for one new full analysis.
+//   coach  = a 30-day pass (Rs 99 / $2). No auto-renew: the person buys it again when they want more.
 const PRICES = {
   INR: {
     report: { once: 4900 },
     coach: { month: 9900 },
   },
   USD: {
-    report: { once: 200 },
-    coach: { month: 500 },
+    report: { once: 100 },
+    coach: { month: 200 },
   },
 };
 // "week" and "year" stay only so an old unpaid order (Starter / yearly) can still finish. New orders cannot use them (they are not in PRICES).

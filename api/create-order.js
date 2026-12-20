@@ -1,4 +1,4 @@
-// Creates a Razorpay order for a full report (Rs 49 / $2, one time) or a Coach pass (Rs 99 / $5, 30 days).
+// Creates a Razorpay order for a full report (Rs 49 / $1, one time) or a Coach pass (Rs 99 / $2, 30 days).
 // Vercel Environment Variables needed: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
 // Optional: INTL_PAYMENTS=on opens payments from outside India (USD). Leave it unset until Razorpay approves international payments.
 const lib = require("./_lib");
