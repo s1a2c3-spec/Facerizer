@@ -398,7 +398,7 @@
     });
   }
 
-  // Report credits: bought with the Full report (Rs 49 / $2) and used for one new full analysis.
+  // Report credits: bought with the Full report (Rs 49 / $1) and used for one new full analysis.
   function showCredits() {
     var n = $("credit-note"); if (!n) return;
     sb.auth.getSession().then(function (r) {
